@@ -1,0 +1,36 @@
+## Pasang tema atau extension
+
+1. Buka **Extensions** di side bar.
+2. Cari di [Open VSX](https://open-vsx.org), atau pilih **Theme**, **Snippet**, atau **Semua**.
+3. Buka salah satunya. Halamannya menjelaskan apa yang berfungsi di Lace Code sebelum Anda memasangnya.
+4. Ketuk **Pasang**.
+
+Tema warna, tema ikon, dan snippet bekerja tanpa Termux. Pilih tema yang terpasang lewat **Color Theme** dan **File Icon Theme** di menu roda gigi. Tema warna mengubah seluruh aplikasi, bukan hanya kode.
+
+File `.vsix` di ponsel Anda juga bisa dipakai lewat **Pasang dari VSIX…**. Lace Code tidak memakai Marketplace Microsoft, karena ketentuannya membatasi pemakaian untuk produk Microsoft.
+
+## Nyalakan extension yang berisi program
+
+Extension seperti Prettier dan ESLint berisi program. Program itu berjalan di Termux dan memerlukan Node.js:
+
+```bash
+pkg install nodejs
+```
+
+Setelah dipasang, programnya masih mati. Ketuk **Nyalakan** di halaman extension itu. Program kemudian berjalan di folder yang Anda percayai.
+
+Extension yang berjalan bisa membaca dan mengubah semua file di Termux, dan Lace Code tidak bisa membatasinya. Nyalakan hanya yang Anda percayai.
+
+## Pakai fitur tambahannya
+
+- Perintahnya ada di Command Palette.
+- **Aksi extension…** menampilkan apa yang ditawarkannya untuk file yang terbuka.
+- Panelnya punya tempat sendiri di side bar.
+
+Jika extension gagal, halamannya menampilkan kesalahan dan output-nya. **Mulai Ulang Extension** memulai ulang semuanya.
+
+## Yang tidak berfungsi
+
+Lace Code mendukung sebagian API VS Code. Extension yang dibuat di sekitar halaman web, debugger, atau notebook tidak berfungsi. Daftarnya ada di [API extension](/id/docs/extension-api).
+
+Jika tidak ada yang cocok, [buat sendiri](/id/docs/write-extension).

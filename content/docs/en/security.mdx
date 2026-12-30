@@ -1,0 +1,46 @@
+Lace Code can protect the way to your files. It cannot protect you from a program that you allowed to run. This page says where the line is.
+
+## New folders are not trusted
+
+Settings inside a folder can make tools start programs. Git, for example, runs hooks. In a new folder Lace Code therefore runs neither Git, tasks, language servers, agents, nor extensions until you tap **Trust**. You can read and edit its files before that.
+
+## The connection stays on the phone
+
+The app and `lace-host` talk over a local port. Other apps on the phone can see that it is open, but they cannot use it: both sides must prove that they know a secret, and it works for one connection.
+
+The data on this connection is not encrypted, because it does not leave the phone. An app with root access could read it. The connection to a server goes through `ssh`, which encrypts it.
+
+## API keys and sign-ins
+
+- Keys for the built-in agent, and the sign-in for GitHub Copilot, are encrypted with the Android Keystore. They are not written to the storage of Termux.
+- While the agent works, the key is in the memory of its process in Termux, or on the server if you use the agent there.
+- Lace Code stores no sign-in for Git. It does not read those of OpenCode or Gemini CLI.
+
+## Agents and extensions have no sandbox
+
+An agent, or an extension with a program, can do all that Termux can. That includes reading other projects and your SSH keys. Lace Code asks before it starts an extension, and its own agent asks before it acts, depending on the [mode](/en/docs/agents#decide-how-much-it-may-do). These questions prevent accidents. They are no barrier against a program that wants to do harm.
+
+- Turn on only extensions whose source you trust.
+- Commit before you give an agent a large task.
+- Keep the mode **Ask** for projects that you do not know well.
+
+## What leaves the phone
+
+Lace Code has no account and no telemetry. It uses the internet for these things:
+
+- Open VSX, when you search, install, or update extensions
+- the service of your agent, which receives your messages and the parts of the project that the agent reads
+- GitHub, when you use GitHub Copilot
+- web pages that the agent opens
+
+Git, `ssh`, and other programs in Termux make their own connections. The backup of Android does not include the data of the app.
+
+## Permissions of the app
+
+| Permission | Reason |
+|---|---|
+| Run commands in Termux | Starts `lace-host` |
+| Internet | The local connection, Open VSX, and agents |
+| Foreground service, notifications | Tells you when an agent is done or needs an answer |
+
+Lace Code does not ask for access to all files.

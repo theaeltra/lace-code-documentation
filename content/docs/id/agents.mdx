@@ -1,0 +1,81 @@
+Ketuk **✦** untuk membuka obrolan. Agent membaca proyek Anda, mengubah file, dan menjalankan perintah. Agent hanya bekerja di folder yang [Anda percayai](/id/docs/projects#tentukan-folder-yang-dipercaya).
+
+## Pilih agent
+
+| Agent | Yang dibutuhkan |
+|---|---|
+| **Lace**, dengan GitHub Copilot | Paket Copilot Anda sendiri |
+| **Lace**, dengan API key | API key dari salah satu layanan di bawah |
+| **OpenCode** | `pkg install opencode`, dan login sendiri |
+| **Gemini CLI** | Node.js, programnya dari npm, dan login sendiri |
+
+Pilih agent di bawah kolom pesan, sebelum mengirim pesan pertama. Lace sudah tersedia di aplikasi dan sudah dipakai dengan GitHub Copilot. Pemakaian dengan API key belum diverifikasi.
+
+### Pakai GitHub Copilot
+
+1. Pilih **GitHub Copilot** di daftar layanan.
+2. Setujui unduhan sebesar 112 MB. Unduhan ini adalah program GitHub yang diperlukan untuk terhubung.
+3. Ketuk **Salin & buka GitHub**, lalu masukkan kodenya di sana.
+
+Setiap pesan mengurangi jatah paket Anda. Jika Copilot diberikan oleh perusahaan atau sekolah, aturan mereka berlaku. Dialog yang sama dipakai untuk keluar dan menghapus programnya.
+
+### Pakai API key
+
+Pilih layanannya, lalu masukkan API key Anda. Lace Code mengenal <Services />, dan Anda bisa menambahkan layanan lain yang kompatibel dengan OpenAI Chat Completions.
+
+API key disimpan terenkripsi di ponsel. Penyedia layanan menagih akun Anda.
+
+### Pakai OpenCode atau Gemini CLI
+
+Jika programnya belum ada, obrolan menawarkan **Pasang di terminal**, lalu **Masuk lewat terminal**. Untuk memasang Gemini CLI sendiri:
+
+```bash
+pkg install nodejs
+npm install -g --ignore-scripts @google/gemini-cli
+```
+
+## Tentukan batas wewenangnya
+
+Mode di bawah kolom pesan menentukan kapan agent Lace bertanya. Setiap obrolan baru dimulai dengan **Ask**, dan Anda bisa menggantinya saat agent bekerja.
+
+| Mode | Dilakukan tanpa bertanya | Tetap bertanya sebelum |
+|---|---|---|
+| **Ask** | Membaca di dalam proyek | Setiap perubahan dan perintah |
+| **Edit** | Mengubah file di dalam proyek | Setiap perintah |
+| **Auto** | Menjalankan perintah, membuka halaman web, membaca di tempat lain | Perintah berisiko, data rahasia, dan perubahan di luar proyek |
+| **Full access** | Semuanya | Tidak ada |
+| **Plan** | Membaca di dalam proyek | Membaca di tempat lain. Mode ini tidak mengubah apa pun. |
+
+**Auto** dan **Full access** memerlukan versi 0.3.1 atau yang lebih baru.
+
+Di mode **Ask** dan **Edit**, sebuah pertanyaan juga dapat mengalihkan chat ke **Auto** atau **Full access**. Setelah itu agent langsung melanjutkan.
+
+Di mode **Auto**, Lace mengenali perintah berisiko dari namanya, misalnya `rm`, `git push`, atau `sudo`. Cara ini mencegah kecelakaan, tetapi tidak menghentikan skrip yang melakukan hal yang sama.
+
+## Periksa hasilnya
+
+Setelah setiap giliran, **Berubah selama giliran ini** memuat daftar file. Buka salah satunya untuk membandingkan, lalu pertahankan setiap perubahan atau batalkan dengan **Kembalikan**. Perubahan Anda sendiri pada waktu yang sama bisa ikut tercantum.
+
+Agent bisa melakukan semua yang bisa dilakukan Termux, termasuk di luar proyek. Lakukan commit sebelum tugas besar agar Anda bisa kembali ke keadaan yang jelas.
+
+## Beri konteks dan aturan
+
+- Lampirkan file saat ini, teks yang dipilih, output terminal, atau gambar dengan **Lampirkan**. Ketik `@` untuk menyebut sebuah file.
+- Tulis aturan proyek di `AGENTS.md`. Aturan untuk semua proyek ada di `~/.config/lace-code/AGENTS.md`.
+- Beri alamat halaman web untuk dibaca. Agent bertanya sebelum membuka sebuah situs, kecuali di mode **Auto** dan **Full access**.
+
+## Pakai perintah dan skill
+
+Ketik `/` untuk melihat semuanya. Agent Lace punya tiga perintah:
+
+- `/init` menulis `AGENTS.md` untuk proyek.
+- `/review` memeriksa perubahan yang belum di-commit.
+- `/compact` meringkas obrolan yang panjang.
+
+Ada juga 29 skill, yaitu cara kerja untuk jenis tugas tertentu. `/how` menjelaskan cara kerja kode, dan `/interrogate` menguji keras sebuah perubahan. Skill membuat agent bekerja lebih banyak, jadi pemakaian token bertambah. **Skill agent** di menu panel mematikan sebagian atau semuanya.
+
+Untuk menambah perintah sendiri, simpan file Markdown di `.lace/commands` dalam proyek, atau di `~/.config/lace-code/commands`. File `deploy.md` menjadi `/deploy`, dan `$ARGUMENTS` mewakili teks sesudahnya.
+
+## Perbaiki pesan
+
+Buka menu di samping pesan yang sudah dikirim, lalu pilih **Ubah pesan**, atau **Kirim ulang** untuk pesan terakhir. Obrolan berlanjut dari sana. File Anda tidak berubah.

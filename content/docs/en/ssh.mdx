@@ -1,0 +1,40 @@
+Lace Code can open the projects of a Linux server. Files, terminals, Git, language servers, and agents are then those of the server.
+
+## Before you start
+
+The server needs Linux on x86_64 or arm64, and Bash. It must allow TCP forwarding, which is the default of SSH. You do not need root access there.
+
+In Termux, install the SSH program once:
+
+```bash
+pkg install openssh
+```
+
+## Connect
+
+1. Tap **Connect to SSH Server…** on the start screen, or run it from the Command Palette.
+2. Choose a name from your `~/.ssh/config`, or enter `user@server` or `user@server:port`.
+3. Answer what `ssh` asks, such as a password or whether you know the server.
+
+Lace Code puts its small program into `~/.local/share/lace-code` on the server and starts it. The status bar shows the name of the server.
+
+Lace Code does not keep your answers. With a key you do not have to type a password each time:
+
+```bash
+ssh-keygen -t ed25519
+ssh-copy-id user@server
+```
+
+## When the connection is lost
+
+You can continue to edit, and Lace Code connects again by itself. Terminals and agents on the server go on in the meantime.
+
+## Go back to the phone
+
+Run **Close SSH Connection**. Recent projects, trust, and unsaved text are kept apart for each server, so nothing mixes with the projects of the phone.
+
+## Agents on a server
+
+The built-in agent runs on the server while you use it there, and receives your API key for that time. The administrator of the server could read it. Use the agent only on servers that you trust.
+
+If you cannot connect, see [When something does not work](/en/docs/troubleshooting#no-connection-to-a-server).

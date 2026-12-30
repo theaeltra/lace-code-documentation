@@ -1,0 +1,68 @@
+An extension for Lace Code has the format of a VS Code extension: a folder with a `package.json` and a JavaScript program. If you have written one before, most of it is the same.
+
+## Create a working example
+
+1. Install Node.js in Termux with `pkg install nodejs`.
+2. Run **New Extension…** from the Command Palette, and choose a place and a name.
+3. Lace Code opens the new folder and asks whether to turn the extension on. Agree.
+
+The example lists the `TODO:` notes of the project in a panel, and shows their number in the status bar.
+
+After each change, run **Restart Extensions**. Errors and the output of `console.log` are on the page of the extension.
+
+## Add a command
+
+This example inserts the current time at the cursor. Name the command in `package.json`, under `contributes`:
+
+```json
+"commands": [
+	{ "command": "my.stamp", "title": "Insert Time" }
+]
+```
+
+Then register it in `main.js`, inside `activate`:
+
+```js
+context.subscriptions.push(
+	vscode.commands.registerTextEditorCommand("my.stamp", (editor) =>
+		editor.edit((edit) => edit.insert(editor.selection.active, new Date().toISOString())),
+	),
+);
+```
+
+Restart the extensions, open a file, and run **Insert Time** from the Command Palette.
+
+## Test it without the app
+
+This program starts an extension in a terminal and prints its commands, panels, messages, and problems:
+
+```bash
+node ~/.local/share/lace-code/extension-host/check.mjs my-extension --project my-project --open README.md
+```
+
+| Option | Use |
+|---|---|
+| `--run my.stamp` | Runs a command. `--with '[1, "a"]'` gives its arguments. |
+| `--answer text` | Answers the next question. Repeat it for each question. |
+| `--type text` | Types at the end of the file |
+| `--menu editor/context` | Opens a menu. The next `--answer` names the entry. |
+| `--fix`, `--format` | Applies the first quick fix, or formats the file |
+
+Edits and settings stay in memory. What your own program does, such as `workspace.fs.writeFile`, is real.
+
+## Know the differences from VS Code
+
+- One project folder is open, and one editor is visible at a time.
+- There are no web views. Use a tree view for a panel.
+- Decorations show text before or after a line, but no colors or borders inside it.
+- An unsupported function throws an error with its name. An unsupported event does not fire.
+
+## Share it
+
+Put the folder into a Git repository. Others add it with **Add Extension from Git…**. If your extension needs a build, commit the finished program too. A `.vsix` file works as well:
+
+```bash
+npx @vscode/vsce package
+```
+
+Every new extension contains a `GUIDE.md` with more examples, for settings, problems, and quick fixes. You can also [read it on GitHub](https://github.com/theaeltra/Lace-Code/blob/main/app/src/main/assets/extension/GUIDE.md). [Extension API](/en/docs/extension-api) lists all supported names.

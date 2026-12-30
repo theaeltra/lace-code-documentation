@@ -1,0 +1,30 @@
+Tanpa pengaturan apa pun, Lace Code menyarankan snippet, kata kunci, dan kata yang ada di file. Untuk hal yang perlu memahami kode Anda, Lace Code memakai server bahasa, yaitu program di Termux yang mengenal satu bahasa pemrograman. Aplikasi menyebutnya **Language server**.
+
+## Pasang server
+
+1. Buka file dalam bahasa Anda, di folder yang [Anda percayai](/id/docs/projects#tentukan-folder-yang-dipercaya).
+2. Ketuk status bar di bagian bawah. Baris **Language server** menunjukkan apakah ada server yang berjalan.
+3. Jika belum terpasang, ketuk **Pasang di terminal**. Anda melihat perintahnya sebelum dijalankan.
+
+Setelah itu server mulai sendiri. Baris yang sama menampilkan **Berjalan**, atau pesan dari server jika gagal.
+
+## Server yang dikenal Lace Code
+
+Perintah berikut juga bisa Anda jalankan sendiri:
+
+<LanguageServers />
+
+TypeScript 7 tidak punya versi untuk Android, jadi perintahnya menyebut versi 6. Server Rust belum diverifikasi di Lace Code. Server itu juga bisa memakai banyak memori ponsel.
+
+## Memakainya
+
+- Saran muncul saat Anda mengetik. Ketuk salah satu, atau tekan Enter atau Tab. Ctrl+Space memunculkannya kapan saja.
+- Garis bergelombang menandai masalah. Status bar menampilkan pesan di posisi kursor, dan **Problems** memuat semuanya.
+- Tahan sebuah kata untuk membuka menu dengan **Go to Definition**, **Tampilkan info**, dan **Quick Fix…**.
+- F2 mengganti nama simbol di semua file. File yang terbuka dibiarkan belum disimpan agar bisa Anda periksa. File lain langsung ditulis.
+
+## Rapikan kode
+
+Jalankan **Format Document** dari Command Palette. Jika server dan extension sama-sama bisa merapikan file, **Format Document With…** meminta Anda memilih satu dan mengingatnya.
+
+Agar kode dirapikan setiap kali disimpan, nyalakan **Rapikan saat menyimpan** di pengaturan.

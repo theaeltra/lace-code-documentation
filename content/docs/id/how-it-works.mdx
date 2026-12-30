@@ -1,0 +1,37 @@
+Android menempatkan setiap aplikasi di ruangnya sendiri. Editor tidak bisa membuka file Termux, sebanyak apa pun izin yang Anda berikan. Editor lain sering mengatasinya dengan server SSH yang harus Anda nyalakan sendiri di Termux. Lace Code menempatkan program kecil di dekat file Anda.
+
+![Aplikasi Lace Code menampilkan editor, terminal, Git, dan obrolan agent. Koneksi pribadi di dalam ponsel menghubungkannya ke lace-host di Termux, yang mengurus file, Git, shell, server bahasa, dan agent AI. Lewat SSH, program yang sama juga bisa berjalan di server Linux. Teks di gambar berbahasa Inggris.](/how-it-works.png)
+
+## Dua program
+
+**Aplikasi** adalah yang Anda lihat: editor, terminal, side bar, dan obrolan. Teks yang sedang Anda ketik juga ada di sini.
+
+**`lace-host`** berjalan di Termux, sebagai Termux. Program ini mengurus semua yang tidak bisa disentuh aplikasi: file, Git, shell, server bahasa, dan agent. Program ini sudah ada di dalam APK, jadi tidak perlu diunduh dan versinya selalu cocok.
+
+## Membuka proyek
+
+Aplikasi meminta Termux menjalankan `lace-host`. Termux menyediakan fitur ini untuk aplikasi lain dengan nama `RUN_COMMAND`, dan itulah yang Anda izinkan saat pengaturan awal. `lace-host` kemudian terhubung ke aplikasi di dalam ponsel. Keduanya harus membuktikan bahwa mereka tahu rahasia yang dibuat untuk koneksi itu, sebelum ada data lain yang dikirim.
+
+Jika `lace-host` masih berjalan dari sebelumnya, aplikasi menyambung lagi ke program itu. Terminal Anda masih seperti saat ditinggalkan.
+
+## Mengetik
+
+Setiap ketikan langsung mengubah teks di dalam aplikasi. `lace-host` tidak terlibat, jadi mengetik tidak pernah menunggu koneksi. Jika Termux berhenti, Anda tetap bisa mengedit, dan aplikasi menjalankan `lace-host` lagi.
+
+Aplikasi juga menyimpan salinan teks yang belum disimpan di ruangnya sendiri. Karena itu, teks Anda masih ada setelah aplikasi ditutup.
+
+## Menyimpan
+
+Aplikasi mengirim seluruh teks beserta versi awalnya. `lace-host` membandingkan versi itu dengan file di disk. Jika program lain sudah mengubah file itu, tidak ada yang ditulis dan Anda diminta memilih.
+
+Jika tidak, `lace-host` menulis file baru di samping file lama, lalu menukarnya. Penyimpanan yang penuh atau crash di tengah jalan tidak akan meninggalkan file yang terpotong.
+
+## Menutup aplikasi
+
+Terminal dan agent dijalankan oleh `lace-host`, jadi keduanya tetap berjalan selama Termux berjalan. Jika tidak ada yang berjalan dan tidak ada aplikasi yang terhubung, `lace-host` berhenti setelah 10 menit dan tidak lagi memakai memori.
+
+## Alasan tidak memakai halaman web
+
+Editor dan terminal digambar oleh aplikasi. Editor web di dalam aplikasi lebih mudah dibuat, tetapi editor seperti itu bermasalah dengan keyboard Android. Mengetik adalah hal yang paling sering Anda lakukan, jadi itulah yang menentukan rancangannya. Akibatnya, aplikasi ini lebih besar untuk dirawat, dan extension yang memerlukan halaman web tidak berfungsi.
+
+Rinciannya ada di dokumen berbahasa Inggris tentang [arsitektur](https://github.com/theaeltra/Lace-Code/blob/main/docs/ARCHITECTURE.md) dan [protokol](https://github.com/theaeltra/Lace-Code/blob/main/docs/PROTOCOL.md).

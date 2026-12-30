@@ -1,0 +1,29 @@
+Names and meaning are those of VS Code. Its [API reference](https://code.visualstudio.com/api/references/vscode-api) explains each one. This list is for Lace Code <Version />.
+
+## Supported names
+
+<ExtensionApi />
+
+## Parts of package.json
+
+`publisher`, `name`, `version`, and `main` are required.
+
+| Part | Used for |
+|---|---|
+| `activationEvents` | `*`, `onStartupFinished`, `onLanguage:…`, `onCommand:…`, `onView:…`, `workspaceContains:…` |
+| `contributes.commands` | Entries in the Command Palette |
+| `contributes.keybindings` | Shortcuts. Two combinations in a row are not supported. |
+| `contributes.menus` | `commandPalette`, `editor/context`, `explorer/context`, `view/item/context` |
+| `contributes.views` | Panels, all in one view of the side bar |
+| `contributes.configuration` | Settings and their defaults |
+| `contributes.themes`, `iconThemes`, `snippets`, `languages` | Read from a `.vsix` file or Open VSX, not from a linked folder |
+
+The program can be CommonJS or an ES module.
+
+## Not supported
+
+Web views, custom editors, debuggers, tasks, source control providers, notebooks, tests, chat, and language models.
+
+- An unsupported event does not fire.
+- An unsupported `register…` call does nothing and is named in the output.
+- Any other unsupported function throws an error with its name.

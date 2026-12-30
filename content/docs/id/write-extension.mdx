@@ -1,0 +1,68 @@
+Extension untuk Lace Code memakai format extension VS Code: sebuah folder berisi `package.json` dan program JavaScript. Jika Anda pernah membuatnya, sebagian besar caranya sama.
+
+## Buat contoh yang berfungsi
+
+1. Pasang Node.js di Termux dengan `pkg install nodejs`.
+2. Jalankan **Extension Baru…** dari Command Palette, lalu pilih lokasi dan nama.
+3. Lace Code membuka folder baru itu dan bertanya apakah extension-nya boleh dinyalakan. Setujui.
+
+Contoh ini menampilkan catatan `TODO:` dari proyek di sebuah panel, dan jumlahnya di status bar.
+
+Setelah setiap perubahan, jalankan **Mulai Ulang Extension**. Kesalahan dan output dari `console.log` ada di halaman extension tersebut.
+
+## Tambah perintah
+
+Contoh ini menyisipkan waktu saat ini di posisi kursor. Beri nama perintahnya di `package.json`, di dalam `contributes`:
+
+```json
+"commands": [
+	{ "command": "my.stamp", "title": "Sisipkan Waktu" }
+]
+```
+
+Kemudian daftarkan di `main.js`, di dalam `activate`:
+
+```js
+context.subscriptions.push(
+	vscode.commands.registerTextEditorCommand("my.stamp", (editor) =>
+		editor.edit((edit) => edit.insert(editor.selection.active, new Date().toISOString())),
+	),
+);
+```
+
+Mulai ulang extension, buka sebuah file, lalu jalankan **Sisipkan Waktu** dari Command Palette.
+
+## Uji tanpa aplikasi
+
+Program ini menjalankan extension di terminal, lalu mencetak perintah, panel, pesan, dan masalahnya:
+
+```bash
+node ~/.local/share/lace-code/extension-host/check.mjs my-extension --project my-project --open README.md
+```
+
+| Opsi | Kegunaan |
+|---|---|
+| `--run my.stamp` | Menjalankan perintah. `--with '[1, "a"]'` memberi argumennya. |
+| `--answer teks` | Menjawab pertanyaan berikutnya. Ulangi untuk setiap pertanyaan. |
+| `--type teks` | Mengetik di akhir file |
+| `--menu editor/context` | Membuka menu. `--answer` berikutnya menyebut pilihannya. |
+| `--fix`, `--format` | Menerapkan quick fix pertama, atau merapikan file |
+
+Perubahan teks dan pengaturan hanya ada di memori. Yang dilakukan program Anda sendiri, misalnya `workspace.fs.writeFile`, benar-benar terjadi.
+
+## Kenali perbedaannya dari VS Code
+
+- Hanya satu folder proyek yang terbuka, dan satu editor yang terlihat pada satu waktu.
+- Web view tidak tersedia. Pakai tree view untuk membuat panel.
+- Decoration menampilkan teks sebelum atau sesudah baris, tetapi tidak menampilkan warna atau garis tepi di dalamnya.
+- Fungsi yang tidak didukung memunculkan error berisi namanya. Event yang tidak didukung tidak pernah terpicu.
+
+## Bagikan
+
+Simpan foldernya di repository Git. Orang lain menambahkannya dengan **Tambah Extension dari Git…**. Jika extension Anda perlu di-build, commit juga program jadinya. File `.vsix` juga bisa dipakai:
+
+```bash
+npx @vscode/vsce package
+```
+
+Setiap extension baru berisi `GUIDE.md` dengan contoh lain untuk pengaturan, masalah kode, dan quick fix. Panduan berbahasa Inggris itu juga bisa [dibaca di GitHub](https://github.com/theaeltra/Lace-Code/blob/main/app/src/main/assets/extension/GUIDE.md). [API extension](/id/docs/extension-api) memuat semua nama yang didukung.

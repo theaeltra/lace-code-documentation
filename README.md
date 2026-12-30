@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+<img src="public/logo.svg" alt="Lace Code logo" width="112">
 
-First, run the development server:
+# Lace Code Documentation
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**The website and documentation of Lace Code, a code editor for Android that opens your Termux projects directly.**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+English · Bahasa Indonesia
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[Lace Code](https://github.com/theaeltra/Lace-Code) · [Download the app](https://github.com/theaeltra/Lace-Code/releases/latest) · [Report a problem](https://github.com/theaeltra/lace-code-documentation/issues)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+</div>
 
-## Learn More
+## About
 
-To learn more about Next.js, take a look at the following resources:
+This repository holds the landing page and the documentation of [Lace Code](https://github.com/theaeltra/Lace-Code). The source code of the app is in its own repository.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The documentation takes a reader from the first project to daily work with Git, language servers, AI agents, and servers over SSH. It also says what the app cannot do, and what it may access on a device.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contents
 
-## Deploy on Vercel
+Every page is available in both languages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| | English | Bahasa Indonesia |
+| --- | --- | --- |
+| **Start** | [Install Lace Code](content/docs/en/install.mdx) | [Memasang Lace Code](content/docs/id/install.mdx) |
+|  | [Your first project](content/docs/en/first-project.mdx) | [Proyek pertama Anda](content/docs/id/first-project.mdx) |
+| **Guides** | [Projects and files](content/docs/en/projects.mdx) | [Proyek dan file](content/docs/id/projects.mdx) |
+|  | [Edit on a touch screen](content/docs/en/edit.mdx) | [Mengedit di layar sentuh](content/docs/id/edit.mdx) |
+|  | [Terminal and tasks](content/docs/en/terminal.mdx) | [Terminal dan task](content/docs/id/terminal.mdx) |
+|  | [Git](content/docs/en/git.mdx) | [Git](content/docs/id/git.mdx) |
+|  | [Completion and problems](content/docs/en/language-servers.mdx) | [Completion dan masalah kode](content/docs/id/language-servers.mdx) |
+|  | [AI agents](content/docs/en/agents.mdx) | [Agent AI](content/docs/id/agents.mdx) |
+|  | [Projects on a server](content/docs/en/ssh.mdx) | [Proyek di server](content/docs/id/ssh.mdx) |
+|  | [Themes and extensions](content/docs/en/extensions.mdx) | [Tema dan extension](content/docs/id/extensions.mdx) |
+|  | [Write an extension](content/docs/en/write-extension.mdx) | [Membuat extension](content/docs/id/write-extension.mdx) |
+|  | [When something does not work](content/docs/en/troubleshooting.mdx) | [Saat ada yang tidak berfungsi](content/docs/id/troubleshooting.mdx) |
+| **Reference** | [Requirements and limits](content/docs/en/requirements.mdx) | [Syarat dan batasan](content/docs/id/requirements.mdx) |
+|  | [Shortcuts and gestures](content/docs/en/shortcuts.mdx) | [Pintasan dan gestur](content/docs/id/shortcuts.mdx) |
+|  | [Extension API](content/docs/en/extension-api.mdx) | [API extension](content/docs/id/extension-api.mdx) |
+| **Background** | [How Lace Code works](content/docs/en/how-it-works.mdx) | [Cara kerja Lace Code](content/docs/id/how-it-works.mdx) |
+|  | [Security and privacy](content/docs/en/security.mdx) | [Keamanan dan privasi](content/docs/id/security.mdx) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How it stays accurate
+
+- **Checked against the code.** Each page lists the source files it describes and the commit at which it was checked. When one of those files changes, a script marks the page for review.
+- **Facts come from the source.** The version, shortcuts, language servers, and extension API are read from the Lace Code repository, not typed by hand.
+- **Two languages, one structure.** A check compares the headings, steps, tables, and code blocks of both versions, and finds broken internal links.
+
+## The website
+
+The site is built with Next.js, MDX, and Tailwind CSS. Its pages are static, the search needs no outside service, and the colors are those of the built-in themes of Lace Code, light and dark.
+
+| Path | Content |
+| --- | --- |
+| [`content/docs`](content/docs) | The pages of the documentation |
+| [`content/registry.ts`](content/registry.ts) | Order, titles, and sources of the pages |
+| [`content/landing.ts`](content/landing.ts) | The text of the landing page |
+| [`docs/decisions.tsv`](docs/decisions.tsv) | Design decisions and their reasons |
+| [`docs/usability-test.md`](docs/usability-test.md) | A test for people who are new to Lace Code |
+
+## Contributing
+
+Corrections and better translations are welcome. [Open an issue](https://github.com/theaeltra/lace-code-documentation/issues) for a mistake in the documentation, and name the page. Problems with the app itself belong in the [Lace Code issues](https://github.com/theaeltra/Lace-Code/issues).
+
+A change to a page should be made in both languages.

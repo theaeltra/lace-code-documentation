@@ -1,0 +1,30 @@
+Without any setup, Lace Code suggests snippets, keywords, and the words of the file. For everything that needs to understand your code, it uses a language server: a program in Termux that knows one language.
+
+## Install a server
+
+1. Open a file of your language in a folder that you [trust](/en/docs/projects#decide-which-folders-to-trust).
+2. Tap the status bar at the bottom. The row **Language server** shows whether one is running.
+3. If it is not installed, tap **Install in a terminal**. You see the command before it runs.
+
+The server starts by itself afterwards. The same row shows **Running**, or what the server said when it failed.
+
+## Servers that Lace Code knows
+
+You can also run these commands yourself:
+
+<LanguageServers />
+
+TypeScript 7 has no version for Android, so the command names version 6. The Rust server has not been verified in Lace Code yet. It can also use much of the memory of a phone.
+
+## Use it
+
+- Suggestions appear while you type. Tap one, or press Enter or Tab. Ctrl+Space asks for them.
+- Wavy lines mark problems. The status bar shows the message at the cursor, and **Problems** lists all of them.
+- Hold a word to open its menu with **Go to Definition**, **Show Info**, and **Quick Fix…**.
+- F2 renames a symbol in all files. Files that are open stay unsaved, so you can check them first. The others are written at once.
+
+## Format code
+
+Run **Format Document** from the Command Palette. If a server and an extension can both format the file, **Format Document With…** lets you choose one and remembers it.
+
+To format each time you save, turn on **Format on save** in the settings.

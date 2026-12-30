@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="112" height="112" role="img" aria-label="Lace Code">
+  <rect x="18" y="18" width="72" height="72" rx="17" fill="#1F1F1F"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 40 30 54l14 14M64 40l14 14-14 14" stroke="#F2A7B5"/>
+    <path d="M54 42v24" stroke="#F5F0E8"/>
+  </g>
+</svg>

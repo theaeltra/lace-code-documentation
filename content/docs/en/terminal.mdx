@@ -1,0 +1,41 @@
+## Open a terminal
+
+Tap the terminal button in the title bar, or press <kbd>Ctrl+`</kbd>. It starts your own shell from Termux in the folder of the project. **New Terminal** opens another one beside it.
+
+- Pinch to change the text size.
+- Tap a path such as `src/main.rs:12:5` in the output to open the file at that place.
+- Tap a web address, such as `http://localhost:3000`, and then **Open link** to see it in the browser.
+- Use the keyboard button in the header when a program such as `vim` takes your taps for itself.
+
+## Keep it running
+
+Terminals belong to Termux, not to the app. You can close Lace Code, and they continue as long as Termux runs. They are there again when you come back, with the last 1 MB of output of each.
+
+If they end by themselves after a while, Android has probably stopped Termux. See [When something does not work](/en/docs/troubleshooting#terminals-end-by-themselves).
+
+## Run a command with one tap
+
+1. Hold **▷** in the title bar to open **Run Task…**.
+2. Tap **Add command**, enter the command, and save it.
+3. Tap it in the list.
+
+After that, a tap on **▷** saves all files and runs the last command again. If it is still running, Lace Code offers **Restart**.
+
+## Use tasks from VS Code
+
+In a trusted folder, the same list shows the shell tasks of `.vscode/tasks.json`:
+
+```json
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "test",
+			"type": "shell",
+			"command": "npm test"
+		}
+	]
+}
+```
+
+Some variables of VS Code cannot be filled in yet. Lace Code then names the variable and does not run the task. Save the command yourself instead.

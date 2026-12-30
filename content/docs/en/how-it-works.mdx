@@ -1,0 +1,37 @@
+Android keeps every app in its own space. An editor cannot open the files of Termux, however many permissions you give it. Other editors often solve this with an SSH server that you start by hand in Termux. Lace Code puts a small program next to your files instead.
+
+![The Lace Code app shows the editor, terminal, Git view, and agent chat. A private connection inside the phone links it to lace-host in Termux, which works with files, Git, shells, language servers, and AI agents. Over SSH, the same program can also run on a Linux server.](/how-it-works.png)
+
+## Two programs
+
+**The app** is what you see: the editor, the terminal, the side bar, and the chat. It also holds the text you are typing.
+
+**`lace-host`** runs in Termux, as Termux. It touches everything the app cannot: files, Git, shells, language servers, and agents. The APK contains it, so no download is needed and the two versions always match.
+
+## Opening a project
+
+The app asks Termux to start `lace-host`. Termux offers this to other apps under the name `RUN_COMMAND`, and it is what you allowed during the setup. `lace-host` then connects to the app inside the phone. Both sides prove that they know a secret of this start before anything else is sent.
+
+If `lace-host` is still running from before, the app connects to it again. Your terminals are where you left them.
+
+## Typing
+
+Each key changes the text inside the app at once. `lace-host` is not involved, so typing never waits for the connection. If Termux stops, you can go on editing, and the app starts `lace-host` again.
+
+The app also stores a copy of unsaved text in its own space. That is why the text is still there after the app was closed.
+
+## Saving
+
+The app sends the full text together with the version it started from. `lace-host` compares that version with the file on disk. If another program changed the file, nothing is written and you are asked.
+
+Otherwise it writes a new file beside the old one and then puts it in its place. A full storage or a crash halfway cannot leave you with half a file.
+
+## Closing the app
+
+Terminals and agents belong to `lace-host`, so they continue as long as Termux runs. When nothing runs and no app is connected, `lace-host` ends after 10 minutes and uses no more memory.
+
+## Why not a web page
+
+The editor and the terminal are drawn by the app. A web editor inside an app would have been less work, but such editors behave badly with the keyboards of Android. Typing is what you do most, so it decided the design. The price is a larger app to maintain, and extensions that need a web page do not work.
+
+The [architecture](https://github.com/theaeltra/Lace-Code/blob/main/docs/ARCHITECTURE.md) and the [protocol](https://github.com/theaeltra/Lace-Code/blob/main/docs/PROTOCOL.md) have the details.

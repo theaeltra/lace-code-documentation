@@ -1,0 +1,65 @@
+You will make a small script that counts the files in its folder, run it with one tap, and keep it in Git. [Install Lace Code](/en/docs/install) first.
+
+## Create the project
+
+1. On the start screen, tap **New Project**.
+2. Go to the folder that should hold it, for example `projects` in the Termux home.
+3. Enter `counter` as the name, then tap **Create here**.
+
+The empty project opens. Projects that you create in Lace Code are trusted from the start, so Git and other tools may run in it.
+
+## Write the script
+
+1. Tap **☰** to open the side bar with the Explorer.
+2. Tap **New File** at the top of the Explorer, and enter `count.sh`.
+3. Type or paste this text:
+
+```bash
+total=0
+for file in *; do
+	echo "$file"
+	total=$((total + 1))
+done
+echo "$total files"
+```
+
+A dot on the tab shows that the file is not saved yet. You do not need to save it now, because the next step does it.
+
+## Run it with one tap
+
+1. Tap **▷** in the title bar. There is no task yet, so the list **Run Task…** opens.
+2. Tap **Add command**.
+3. Enter `bash count.sh` as the command and save it.
+4. Tap the new command in the list.
+
+Lace Code saves the file, opens a terminal, and runs the script. You see:
+
+```text
+count.sh
+1 files
+```
+
+From now on **▷** runs the same command again. Create a second file and tap it: the script counts 2 files.
+
+## Commit it
+
+Git comes from Termux. If you never used it there, run these lines in the terminal once, with your own name and address:
+
+```bash
+pkg install git
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+1. Open the side bar and tap **Source Control**.
+2. Tap **Initialize Repository**. Your files appear under **Changes**.
+3. Tap a file to see what is new in it.
+4. Enter a message, such as `Count files`, and tap **Commit All**.
+
+The list is empty again, which means that Git has everything.
+
+## Where to go next
+
+- [Edit on a touch screen](/en/docs/edit) shows the key row, several cursors, and Quick Open.
+- [Completion and problems](/en/docs/language-servers) sets up a language server for your language.
+- [Git](/en/docs/git) covers branches and GitHub.

@@ -1,0 +1,48 @@
+## Lace Code cannot connect to Termux
+
+1. Open Termux once, then return to Lace Code and tap **Try again**.
+2. If that does not help, open **Connection and Log** in the gear menu. It shows which step is missing.
+3. Repeat that step as described in [Install Lace Code](/en/docs/install#connect-them).
+
+## Terminals end by themselves
+
+Android stops programs in the background to save battery and memory. Turn off battery optimization for Termux in the settings of Android.
+
+If a terminal says that its shell was killed, which Termux calls signal 9, Android may also limit how many programs an app can start. Android 14 and later have the switch **Disable child process restrictions** in the developer options.
+
+## Git, language servers, or extensions do nothing
+
+Check whether the folder is trusted, with **Manage Folder Trust** in the gear menu. Nothing of this runs in a folder that you do not trust.
+
+## No completion or problems
+
+Tap the status bar. The row **Language server** names the server for the file, its state, and what it said when it failed. If it is missing, [install it](/en/docs/language-servers#install-a-server).
+
+## No connection to a server
+
+Try the same name in a terminal of Termux:
+
+```bash
+ssh user@server
+```
+
+If this fails too, the cause is in SSH or on the server. If it works, read the message and the log that Lace Code shows. The server needs Bash and must allow TCP forwarding.
+
+## An extension fails
+
+Open its page in **Extensions**. It shows the error and the output. Then run **Restart Extensions**. If the page says that Node.js is needed, run `pkg install nodejs`.
+
+## A project on shared storage does not run
+
+Android does not let programs run from `/sdcard`. [Copy the project to Termux](/en/docs/projects#projects-on-shared-storage).
+
+## Report a problem
+
+[Open an issue](https://github.com/theaeltra/Lace-Code/issues) with:
+
+- the version of Lace Code, from **About** in the gear menu
+- your phone and its Android version
+- the steps that lead to the problem
+- the log from **Connection and Log**
+
+Read the log before you send it, and remove file names that you do not want to share.

@@ -1,0 +1,47 @@
+Halaman ini menjelaskan versi <Version />.
+
+## Syarat
+
+| Hal | Yang dibutuhkan |
+|---|---|
+| Android | 8.0 atau lebih baru |
+| Prosesor | arm64-v8a |
+| Termux | <TermuxVersion /> atau lebih baru, dari GitHub atau F-Droid |
+| Akses root | Tidak perlu |
+
+Beberapa fitur memerlukan program tambahan:
+
+| Untuk | Yang dibutuhkan di Termux |
+|---|---|
+| Git | `git` |
+| Proyek di server | `openssh` |
+| Extension yang berisi program | `nodejs` |
+| Completion dan masalah kode | [Server bahasa](/id/docs/language-servers) |
+
+Server harus menjalankan Linux di x86_64 atau arm64, dengan Bash dan TCP forwarding.
+
+## Yang sudah diuji
+
+- Aplikasi baru diuji di satu ponsel, dengan Android 16. Di perangkat lain mungkin ada masalah.
+- Agent bawaan sudah dipakai dengan GitHub Copilot. Dengan API key, agent ini belum diverifikasi.
+- Server bahasa Rust belum diverifikasi.
+- Termux dari Play Store belum diuji.
+
+## Batas
+
+| Hal | Batas |
+|---|---|
+| Pewarnaan sintaks | Mati di atas 2 MB, atau jika ada baris lebih dari 10.000 karakter |
+| Ukuran file | File di atas 20 MB tidak bisa dibuka |
+| Encoding | Hanya UTF-8 |
+| Tempat sampah | 30 hari dan 1 GB |
+| Pencarian di semua file | 20.000 hasil. File di atas 20 MB dilewati. |
+| Proyek yang terbuka | Satu pada satu waktu |
+
+## Yang tidak dilakukan Lace Code
+
+- Tidak ada debugger, notebook, dan kolaborasi langsung.
+- Web view dari extension tidak ditampilkan.
+- Lace Code tidak membawa Linux sendiri. Lingkungannya adalah Termux.
+- Marketplace Microsoft tidak dipakai.
+- Tidak ada versi untuk iOS atau desktop.

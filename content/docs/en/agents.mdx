@@ -1,0 +1,81 @@
+Tap **✦** to open the chat. An agent reads your project, changes files, and runs commands. It works only in folders that you [trust](/en/docs/projects#decide-which-folders-to-trust).
+
+## Choose an agent
+
+| Agent | What it needs |
+|---|---|
+| **Lace**, with GitHub Copilot | Your own Copilot plan |
+| **Lace**, with an API key | A key of one of the services below |
+| **OpenCode** | `pkg install opencode`, and its own sign-in |
+| **Gemini CLI** | Node.js, the program from npm, and its own sign-in |
+
+You choose the agent below the input, before the first message. Lace is built in and has been used with GitHub Copilot. With an API key it has not been verified yet.
+
+### Use GitHub Copilot
+
+1. Choose **GitHub Copilot** in the list of services.
+2. Agree to the download of 112 MB. It is the program of GitHub that the connection needs.
+3. Tap **Copy and open GitHub**, and enter the code there.
+
+Every message counts towards your plan. If a company or a school gives you Copilot, its rules apply. The same dialog signs you out and removes the program.
+
+### Use an API key
+
+Choose the service and enter your key. Lace Code knows <Services />, and you can add any service that is compatible with OpenAI Chat Completions.
+
+The key is stored encrypted on the phone. The provider bills your account.
+
+### Use OpenCode or Gemini CLI
+
+If the program is missing, the chat offers **Install in a terminal**, then **Sign in in a terminal**. To install Gemini CLI yourself:
+
+```bash
+pkg install nodejs
+npm install -g --ignore-scripts @google/gemini-cli
+```
+
+## Decide how much it may do
+
+The mode below the input decides when Lace's agent asks. Every new chat starts with **Ask**, and you can switch while the agent works.
+
+| Mode | Does without asking | Still asks before |
+|---|---|---|
+| **Ask** | Reads in the project | Every change and command |
+| **Edit** | Changes files in the project | Every command |
+| **Auto** | Runs commands, opens web pages, reads elsewhere | Risky commands, secrets, and changes outside the project |
+| **Full access** | Everything | Nothing |
+| **Plan** | Reads in the project | Reading elsewhere. It changes nothing. |
+
+**Auto** and **Full access** need version 0.3.1 or later.
+
+In **Ask** and **Edit**, a question can also switch the chat to **Auto** or **Full access**. The agent then goes on at once.
+
+In **Auto**, Lace recognizes risky commands by their names, such as `rm`, `git push`, or `sudo`. That prevents accidents. It does not stop a script from doing the same.
+
+## Check what it did
+
+After each turn, **Changed during this turn** lists the files. Open one to compare it, then keep or take back each change with **Revert**. Your own changes from the same time can be in the list too.
+
+An agent can do all that Termux can, also outside the project. Commit before a large task, so you can go back to a known state.
+
+## Give it context and rules
+
+- Attach the current file, selected text, terminal output, or an image with **Attach**. Type `@` to name a file.
+- Write rules for the project into `AGENTS.md`. Rules for all projects go into `~/.config/lace-code/AGENTS.md`.
+- Give it the address of a web page to read. It asks before it opens a site, except in **Auto** and **Full access**.
+
+## Use commands and skills
+
+Type `/` to see them all. Lace's agent has three commands:
+
+- `/init` writes an `AGENTS.md` for the project.
+- `/review` looks at the changes that you have not committed.
+- `/compact` shortens a long chat.
+
+It also brings 29 skills, which are ways of working for one kind of task. `/how` explains how code works, and `/interrogate` tries to break a change. Skills make the agent do more, so they use more tokens. **Agent skills** in the menu of the panel turns off single ones or all.
+
+To add your own command, save a Markdown file in `.lace/commands` of the project, or in `~/.config/lace-code/commands`. A file `deploy.md` becomes `/deploy`, and `$ARGUMENTS` stands for the text after it.
+
+## Correct a message
+
+Open the menu beside a message that you sent and choose **Edit message**, or **Send again** for the last one. The chat continues from there. Files stay as they are.

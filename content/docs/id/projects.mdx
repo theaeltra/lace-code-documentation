@@ -1,0 +1,36 @@
+## Buka atau clone proyek
+
+- **Buka Folder** di layar awal menampilkan folder di Termux. Masuk ke proyek Anda, lalu ketuk **Buka di sini**.
+- **Clone repository** meminta alamat dan folder tujuan, lalu membuka salinannya. Clone yang gagal atau dibatalkan tidak meninggalkan sisa file.
+- Proyek yang pernah dibuka ada di layar yang sama, di bawah **Terakhir dibuka**.
+
+Untuk mengakses penyimpanan ponsel, jalankan `termux-setup-storage` sekali di Termux. Setelah itu, penyimpanan muncul di pemilih folder sebagai **Penyimpanan HP**.
+
+## Tentukan folder yang dipercaya
+
+File di dalam folder bisa membuat suatu alat menjalankan program. Karena itu, folder yang baru pertama kali dibuka belum dipercaya. Lace Code tidak menjalankan Git, task, server bahasa, agent, maupun extension di sana. Anda tetap bisa membaca dan mengedit isinya.
+
+- Ketuk **Percayai** jika Anda tahu asal proyek itu. Pilihan ini juga bisa mencakup folder di atasnya, misalnya seluruh `~/projects`.
+- Ketuk **Nanti saja** untuk memeriksa isinya lebih dulu.
+- Buka **Atur kepercayaan folder** di menu roda gigi untuk mengubah pilihan Anda.
+
+Proyek yang dibuat dengan **Project Baru** langsung dipercaya.
+
+## Kelola file
+
+Tahan file atau folder di Explorer untuk membuka menunya. Di sana ada **Ganti Nama**, **Duplikat**, **Pindahkan ke…**, **Hapus**, dan lainnya. Untuk memindahkan langsung, tahan item itu lalu seret ke folder lain.
+
+Untuk mengubah beberapa item sekaligus, pilih **Pilih** di menu, lalu ketuk item lainnya.
+
+File yang dihapus masuk ke tempat sampah Lace Code. Setelah Anda memindahkan atau menghapus sesuatu, **Undo** tampil selama 8 detik. Tempat sampah menyimpan file hingga 30 hari dan hingga 1 GB, tetapi aplikasi belum punya daftar isinya. Pakai Git untuk file yang tidak boleh hilang.
+
+## Proyek di penyimpanan bersama
+
+Proyek di `/sdcard` bisa diedit. Namun, Android tidak mengizinkan program dan skrip dijalankan dari sana, dan link tidak berfungsi. Ketuk **Salin ke home Termux** pada pemberitahuan untuk membuat salinan tanpa batasan itu. Proyek aslinya tetap di tempatnya.
+
+## Impor dan ekspor file
+
+- **Impor file…** dan **Impor folder…** membuka pemilih file Android.
+- Aplikasi lain bisa membagikan file ke Lace Code. Pilih folder tujuannya, lalu ketuk **Impor ke sini**.
+- **Ekspor…** menyimpan file atau folder lewat pemilih file, dan **Bagikan…** mengirimnya ke aplikasi lain.
+- **Ekspor sebagai ZIP** mengemas satu folder. Folder `.git` dan file yang diabaikan Git bisa dikecualikan.

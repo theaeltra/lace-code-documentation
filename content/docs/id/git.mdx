@@ -1,0 +1,45 @@
+Lace Code memakai Git di Termux, lengkap dengan pengaturan, login, dan hook Anda. Jika belum ada, jalankan `pkg install git`. Git hanya berjalan di folder yang [Anda percayai](/id/docs/projects#tentukan-folder-yang-dipercaya).
+
+## Tinjau dan commit
+
+1. Buka **Source Control** di side bar.
+2. Ketuk sebuah file untuk membandingkannya dengan versi terakhir.
+3. Ketuk **Stage** untuk seluruh file. Di layar perbandingan, Anda bisa men-stage satu perubahan saja.
+4. Tulis pesan, lalu ketuk **Commit**.
+
+Jika belum ada yang di-stage, tombolnya bertuliskan **Commit semua** dan mencakup setiap perubahan.
+
+Di editor, garis hijau di samping teks menandai baris baru, garis biru menandai baris yang berubah, dan segitiga merah menandai tempat baris dihapus. Ketuk tandanya untuk membuka perbandingan.
+
+## Batalkan perubahan
+
+**Buang** mengembalikan file ke versi terakhirnya. Lace Code tidak bertanya dulu, tetapi memindahkan versi Anda ke tempat sampah dan menawarkan **Undo**, termasuk untuk teks yang belum disimpan.
+
+## Push dan pull
+
+**Sinkronkan** melakukan pull, lalu push. Angka di samping branch menunjukkan jumlah commit yang menunggu di tiap arah. **Publikasikan branch** mengirim branch baru ke server untuk pertama kali.
+
+Jika repository belum punya remote, tambahkan lewat terminal:
+
+```bash
+git remote add origin https://github.com/nama-anda/proyek-anda.git
+```
+
+## Masuk ke GitHub
+
+Lace Code tidak menyimpan login Git. Masuk sekali lewat terminal, lalu Git akan mengingatnya:
+
+```bash
+pkg install gh
+gh auth login
+```
+
+## Pindah branch
+
+Ketuk nama branch, lalu pilih branch lain. Untuk membuat branch, ketik nama yang belum ada.
+
+## Selesaikan konflik merge
+
+File yang berkonflik ada di bawah **Konflik merge**. Buka satu per satu, edit sampai benar, lalu pilih **Tandai selesai**. Setelah itu, lakukan commit.
+
+**Batalkan** mengembalikan keadaan sebelum merge. Konflik yang sudah Anda selesaikan akan hilang, jadi Lace Code bertanya lebih dulu.

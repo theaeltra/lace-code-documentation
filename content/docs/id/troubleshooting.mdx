@@ -1,0 +1,48 @@
+## Lace Code tidak bisa terhubung ke Termux
+
+1. Buka Termux sekali, kembali ke Lace Code, lalu ketuk **Coba lagi**.
+2. Jika belum berhasil, buka **Koneksi dan Log** di menu roda gigi. Di sana terlihat langkah mana yang kurang.
+3. Ulangi langkah itu seperti dijelaskan di [Memasang Lace Code](/id/docs/install#hubungkan-keduanya).
+
+## Terminal berhenti sendiri
+
+Android menghentikan program di latar belakang untuk menghemat baterai dan memori. Matikan pengoptimalan baterai untuk Termux di pengaturan Android.
+
+Jika terminal memberi tahu bahwa shell dihentikan paksa, yang di Termux disebut signal 9, Android mungkin juga membatasi jumlah program yang boleh dijalankan sebuah aplikasi. Android 14 dan yang lebih baru punya opsi **Disable child process restrictions** di opsi developer. Namanya bisa berbeda jika ponsel Anda berbahasa Indonesia.
+
+## Git, server bahasa, atau extension tidak bekerja
+
+Periksa apakah foldernya dipercaya lewat **Atur kepercayaan folder** di menu roda gigi. Semua itu tidak berjalan di folder yang belum Anda percayai.
+
+## Tidak ada completion atau masalah kode
+
+Ketuk status bar. Baris **Language server** menyebut server untuk file itu, statusnya, dan pesannya jika gagal. Jika belum ada, [pasang servernya](/id/docs/language-servers#pasang-server).
+
+## Tidak bisa terhubung ke server
+
+Coba nama yang sama di terminal Termux:
+
+```bash
+ssh user@server
+```
+
+Jika ini juga gagal, penyebabnya ada di SSH atau di server. Jika berhasil, baca pesan dan log yang ditampilkan Lace Code. Server harus punya Bash dan mengizinkan TCP forwarding.
+
+## Extension gagal
+
+Buka halamannya di **Extensions**. Di sana ada kesalahan dan output-nya. Kemudian jalankan **Mulai Ulang Extension**. Jika halamannya menyebut Node.js diperlukan, jalankan `pkg install nodejs`.
+
+## Proyek di penyimpanan bersama tidak bisa dijalankan
+
+Android tidak mengizinkan program berjalan dari `/sdcard`. [Salin proyeknya ke Termux](/id/docs/projects#proyek-di-penyimpanan-bersama).
+
+## Laporkan masalah
+
+[Buat issue](https://github.com/theaeltra/Lace-Code/issues) dengan:
+
+- versi Lace Code, dari **Tentang** di menu roda gigi
+- jenis ponsel dan versi Android-nya
+- langkah yang memunculkan masalah
+- log dari **Koneksi dan Log**
+
+Baca log itu sebelum mengirimnya, dan hapus nama file yang tidak ingin Anda bagikan.

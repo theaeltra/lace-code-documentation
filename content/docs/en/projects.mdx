@@ -1,0 +1,36 @@
+## Open or clone a project
+
+- **Open Folder** on the start screen shows the folders of Termux. Go to your project, then tap **Open here**.
+- **Clone Repository** asks for the address and for a folder, then opens the copy. A clone that fails or that you cancel leaves nothing behind.
+- Projects that you opened before are listed there under **Recent**.
+
+To reach the storage of the phone, run `termux-setup-storage` in Termux once. The folder browser then shows it under **Shared**.
+
+## Decide which folders to trust
+
+Files in a folder can make tools start programs. A folder that you open for the first time is therefore not trusted, and Lace Code runs neither Git, tasks, language servers, agents, nor extensions in it. You can still read and edit its files.
+
+- Tap **Trust** if you know where the project comes from. The question can also cover the folder around it, for example all of `~/projects`.
+- Tap **Not now** to look at the files first.
+- Open **Manage Folder Trust** in the gear menu to change your answer later.
+
+Projects that you create with **New Project** are trusted from the start.
+
+## Work with files
+
+Hold a file or folder in the Explorer to open its menu. It has **Rename**, **Duplicate**, **Move to…**, **Delete**, and more. To move an item by hand, hold it and then drag it to another folder.
+
+To change several items at once, choose **Select** in the menu and tap the others.
+
+Deleted files go to a trash of Lace Code. After you move or delete something, **Undo** appears for 8 seconds. The trash keeps files for up to 30 days and up to 1 GB, but the app has no list of its content yet. Use Git for what you cannot lose.
+
+## Projects on shared storage
+
+Projects in `/sdcard` can be edited. Android does not let programs and scripts run from there, and links do not work. Tap **Copy to Termux home** in the notice to make a copy that has no such limits. The original stays where it is.
+
+## Move files in and out
+
+- **Import files…** and **Import folder…** open the file picker of Android.
+- Another app can share files with Lace Code. You then pick a folder and tap **Import here**.
+- **Export…** saves a file or folder with the file picker, and **Share…** sends it to another app.
+- **Export as ZIP** packs a folder. It can leave out `.git` and the files that Git ignores.

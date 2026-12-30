@@ -1,0 +1,41 @@
+## Buka terminal
+
+Ketuk tombol terminal di bar judul, atau tekan <kbd>Ctrl+`</kbd>. Shell Anda sendiri dari Termux terbuka di folder proyek. **Terminal Baru** membuka satu lagi di sampingnya.
+
+- Cubit layar untuk mengubah ukuran teks.
+- Ketuk path di output, misalnya `src/main.rs:12:5`, untuk membuka file di posisi itu.
+- Ketuk alamat web, misalnya `http://localhost:3000`, lalu **Buka tautan** untuk melihatnya di browser.
+- Pakai tombol keyboard di bagian atas terminal jika program seperti `vim` memakai ketukan Anda.
+
+## Biarkan tetap berjalan
+
+Terminal adalah milik Termux, bukan milik aplikasi. Anda bisa menutup Lace Code, dan terminal tetap berjalan selama Termux berjalan. Saat Anda kembali, terminal masih ada beserta 1 MB output terakhirnya.
+
+Jika terminal berhenti sendiri setelah beberapa waktu, kemungkinan Android menghentikan Termux. Lihat [Saat ada yang tidak berfungsi](/id/docs/troubleshooting#terminal-berhenti-sendiri).
+
+## Jalankan perintah dengan satu ketukan
+
+1. Tahan **▷** di bar judul untuk membuka **Jalankan Task…**.
+2. Ketuk **Tambah perintah**, isi perintahnya, lalu simpan.
+3. Ketuk perintah itu di daftar.
+
+Setelah itu, ketukan pada **▷** menyimpan semua file dan menjalankan lagi perintah terakhir. Jika perintah itu masih berjalan, Lace Code menawarkan **Mulai ulang**.
+
+## Pakai task dari VS Code
+
+Di folder yang dipercaya, daftar yang sama juga menampilkan task shell dari `.vscode/tasks.json`:
+
+```json
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "test",
+			"type": "shell",
+			"command": "npm test"
+		}
+	]
+}
+```
+
+Beberapa variabel VS Code belum bisa diisi. Lace Code akan menyebut variabel itu dan tidak menjalankan task-nya. Dalam kasus ini, simpan perintahnya sendiri.

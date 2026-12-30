@@ -1,0 +1,40 @@
+Lace Code bisa membuka proyek di server Linux. File, terminal, Git, server bahasa, dan agent yang dipakai adalah milik server itu.
+
+## Sebelum mulai
+
+Server harus menjalankan Linux di x86_64 atau arm64, dan punya Bash. Server juga harus mengizinkan TCP forwarding, yang merupakan setelan bawaan SSH. Anda tidak memerlukan akses root di sana.
+
+Di Termux, pasang program SSH sekali saja:
+
+```bash
+pkg install openssh
+```
+
+## Hubungkan
+
+1. Ketuk **Hubungkan ke Server SSH…** di layar awal, atau jalankan dari Command Palette.
+2. Pilih nama dari `~/.ssh/config` Anda, atau isi `user@server` atau `user@server:port`.
+3. Jawab pertanyaan `ssh`, misalnya kata sandi atau apakah Anda mengenal server itu.
+
+Lace Code memasang program kecilnya di `~/.local/share/lace-code` pada server, lalu menjalankannya. Nama server tampil di status bar.
+
+Lace Code tidak menyimpan jawaban Anda. Dengan kunci SSH, Anda tidak perlu mengetik kata sandi setiap kali:
+
+```bash
+ssh-keygen -t ed25519
+ssh-copy-id user@server
+```
+
+## Saat koneksi terputus
+
+Anda tetap bisa mengedit, dan Lace Code menyambung lagi dengan sendirinya. Sementara itu, terminal dan agent di server tetap berjalan.
+
+## Kembali ke ponsel
+
+Jalankan **Tutup Koneksi SSH**. Daftar proyek, kepercayaan folder, dan teks yang belum disimpan dipisahkan untuk setiap server, jadi tidak tercampur dengan proyek di ponsel.
+
+## Agent di server
+
+Agent bawaan berjalan di server selama Anda memakainya di sana, dan menerima API key Anda selama itu. Administrator server bisa saja membacanya. Pakai agent hanya di server yang Anda percayai.
+
+Jika tidak bisa terhubung, lihat [Saat ada yang tidak berfungsi](/id/docs/troubleshooting#tidak-bisa-terhubung-ke-server).

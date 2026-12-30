@@ -1,0 +1,47 @@
+This page describes version <Version />.
+
+## Requirements
+
+| Item | Needed |
+|---|---|
+| Android | 8.0 or later |
+| Processor | arm64-v8a |
+| Termux | <TermuxVersion /> or later, from GitHub or F-Droid |
+| Root access | Not needed |
+
+Some features need more programs:
+
+| For | Needed in Termux |
+|---|---|
+| Git | `git` |
+| Projects on a server | `openssh` |
+| Extensions with a program | `nodejs` |
+| Completion and problems | A [language server](/en/docs/language-servers) |
+
+A server needs Linux on x86_64 or arm64, Bash, and TCP forwarding.
+
+## What has been tested
+
+- The app has been tested on one phone, with Android 16. Problems on other devices are likely.
+- The built-in agent has been used with GitHub Copilot. With an API key it has not been verified.
+- The Rust language server has not been verified.
+- Termux from the Play Store has not been tested.
+
+## Limits
+
+| Item | Limit |
+|---|---|
+| Highlighting | Off above 2 MB, or with a line of more than 10,000 characters |
+| Size of a file | Files above 20 MB do not open |
+| Encoding | UTF-8 only |
+| Trash | 30 days and 1 GB |
+| Search in all files | 20,000 matches. Files above 20 MB are left out. |
+| Open projects | One at a time |
+
+## What Lace Code does not do
+
+- It has no debugger, no notebooks, and no live collaboration.
+- It does not show web views of extensions.
+- It does not bring its own Linux. Termux is the environment.
+- It does not use the Marketplace of Microsoft.
+- It has no version for iOS or for the desktop.

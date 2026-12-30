@@ -1,0 +1,38 @@
+Android memisahkan setiap aplikasi, jadi Lace Code memerlukan izin Anda sebelum bisa bekerja di Termux. Izin ini cukup diberikan sekali. Anda tidak memerlukan akses root.
+
+Anda memerlukan perangkat arm64-v8a dengan Android 8.0 atau lebih baru, dan Termux <TermuxVersion /> atau lebih baru.
+
+## Pasang kedua aplikasi
+
+1. Pasang Termux dari [halaman rilis GitHub](https://github.com/termux/termux-app/releases) atau dari [F-Droid](https://f-droid.org/packages/com.termux/). Versi di Play Store belum diuji.
+2. Buka Termux satu kali dan tunggu sampai prompt muncul.
+3. Unduh APK Lace Code dari [rilis terbaru](https://github.com/theaeltra/Lace-Code/releases/latest), lalu buka. Android mungkin meminta Anda mengizinkan browser memasang aplikasi.
+
+## Hubungkan keduanya
+
+Buka Lace Code. Layar **Atur sekali saja** menampilkan empat langkah, dengan tanda centang pada langkah yang sudah selesai.
+
+1. **Termux terpasang** diperiksa secara otomatis.
+2. **Izinkan Lace Code berjalan di Termux:** ketuk **Izinkan**, lalu setujui permintaan Android.
+3. **Buat Termux menerimanya:** ketuk **Salin perintah dan buka Termux**. Tempelkan perintah itu di Termux dan tekan Enter, lalu kembali ke Lace Code.
+4. **Hubungkan:** ketuk **Hubungkan**. Lace Code memasang program kecilnya di Termux dan menjalankannya.
+
+Layar awal kini menampilkan **Buka Folder**, **Project Baru**, dan **Clone repository**. Setelah ini Lace Code terhubung dengan sendirinya.
+
+## Yang diubah oleh perintah itu
+
+Perintah tersebut mengatur satu baris di `~/.termux/termux.properties` dan membiarkan pengaturan Anda yang lain:
+
+```properties
+allow-external-apps = true
+```
+
+Dengan baris ini, Termux menerima perintah dari aplikasi lain. Android tetap meminta izin untuk setiap aplikasi, jadi hanya aplikasi yang Anda beri izin yang bisa memakainya.
+
+## Memperbarui
+
+Pasang APK baru di atas versi lama. Pengaturan Anda tetap tersimpan.
+
+Setelah itu Lace Code mungkin meminta Anda memilih **Tutup terminal dan perbarui**. Artinya, program di Termux lebih lama daripada aplikasinya. Pembaruan ini menghentikan terminal dan agent yang sedang berjalan, jadi selesaikan dulu pekerjaan di sana.
+
+Jika ada langkah yang tidak mendapat tanda centang, lihat [Saat ada yang tidak berfungsi](/id/docs/troubleshooting).

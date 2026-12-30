@@ -1,0 +1,38 @@
+Android keeps apps apart, so Lace Code needs your permission before it can work in Termux. You give it once. You do not need root access.
+
+You need an arm64-v8a device with Android 8.0 or later, and Termux <TermuxVersion /> or later.
+
+## Install the apps
+
+1. Install Termux from its [GitHub releases](https://github.com/termux/termux-app/releases) or from [F-Droid](https://f-droid.org/packages/com.termux/). The version in the Play Store has not been tested.
+2. Open Termux once and wait until you see a prompt.
+3. Download the Lace Code APK from the [latest release](https://github.com/theaeltra/Lace-Code/releases/latest) and open it. Android may ask you to allow your browser to install apps.
+
+## Connect them
+
+Open Lace Code. The screen **Set up once** shows four steps, and a check mark when each is done.
+
+1. **Termux is installed** checks itself.
+2. **Allow Lace Code to run in Termux:** tap **Allow**, then agree when Android asks.
+3. **Let Termux accept it:** tap **Copy command and open Termux**. Paste the command into Termux and press Enter, then return to Lace Code.
+4. **Connect:** tap **Connect**. Lace Code puts its own small program into Termux and starts it.
+
+You now see the start screen with **Open Folder**, **New Project**, and **Clone Repository**. From now on Lace Code connects by itself.
+
+## What the command changes
+
+It sets one line in `~/.termux/termux.properties` and leaves your other settings as they are:
+
+```properties
+allow-external-apps = true
+```
+
+With this line, Termux accepts commands from other apps. Android still asks for each app, so only apps to which you give the permission can use it.
+
+## Update
+
+Install the new APK over the old one. Your settings stay.
+
+Afterwards Lace Code may ask you to **Close terminals and update**. The program in Termux is then older than the app. Updating it ends the terminals and agents that are running, so finish your work in them first.
+
+If a step does not get its check mark, see [When something does not work](/en/docs/troubleshooting).

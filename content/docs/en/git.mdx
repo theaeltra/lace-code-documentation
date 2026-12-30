@@ -1,0 +1,45 @@
+Lace Code uses the Git of Termux, with your settings, your sign-in, and your hooks. If it is missing, run `pkg install git`. Git runs only in folders that you [trust](/en/docs/projects#decide-which-folders-to-trust).
+
+## Review and commit
+
+1. Open **Source Control** in the side bar.
+2. Tap a file to compare it with the last version.
+3. Tap **Stage** for a whole file. In the comparison you can stage a single change.
+4. Enter a message and tap **Commit**.
+
+With nothing staged, the button says **Commit All** and takes every change.
+
+In the editor, a green bar beside the text marks new lines, a blue bar changed lines, and a red wedge the place of removed lines. Tap a mark to open the comparison.
+
+## Take changes back
+
+**Discard** puts a file back to its last version. Lace Code does not ask first, but it moves your version to the trash and offers **Undo**, also for text that you had not saved.
+
+## Push and pull
+
+**Sync** pulls and then pushes. The numbers beside the branch say how many commits wait in each direction. **Publish Branch** sends a new branch to the server for the first time.
+
+If the repository has no remote yet, add one in a terminal:
+
+```bash
+git remote add origin https://github.com/your-name/your-project.git
+```
+
+## Sign in to GitHub
+
+Lace Code does not store a sign-in for Git. Do it once in a terminal, and Git remembers it:
+
+```bash
+pkg install gh
+gh auth login
+```
+
+## Switch branches
+
+Tap the name of the branch, then choose another one. To create a branch, enter a name that does not exist yet.
+
+## Solve a merge conflict
+
+Files with conflicts are listed under **Merge Changes**. Open each one, edit it until it is right, and choose **Mark as resolved**. Then commit.
+
+**Abort** goes back to the state before the merge. Conflicts that you already solved are lost, so Lace Code asks first.

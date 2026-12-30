@@ -1,0 +1,29 @@
+Nama dan maknanya sama dengan di VS Code. [Referensi API](https://code.visualstudio.com/api/references/vscode-api) VS Code menjelaskan semuanya dalam bahasa Inggris. Daftar ini berlaku untuk Lace Code <Version />.
+
+## Nama yang didukung
+
+<ExtensionApi />
+
+## Bagian package.json
+
+`publisher`, `name`, `version`, dan `main` wajib ada.
+
+| Bagian | Dipakai untuk |
+|---|---|
+| `activationEvents` | `*`, `onStartupFinished`, `onLanguage:…`, `onCommand:…`, `onView:…`, `workspaceContains:…` |
+| `contributes.commands` | Perintah di Command Palette |
+| `contributes.keybindings` | Pintasan. Dua kombinasi berurutan tidak didukung. |
+| `contributes.menus` | `commandPalette`, `editor/context`, `explorer/context`, `view/item/context` |
+| `contributes.views` | Panel, semuanya dalam satu tampilan di side bar |
+| `contributes.configuration` | Pengaturan dan nilai bawaannya |
+| `contributes.themes`, `iconThemes`, `snippets`, `languages` | Dibaca dari file `.vsix` atau Open VSX, bukan dari folder yang ditautkan |
+
+Programnya bisa berupa CommonJS atau modul ES.
+
+## Yang tidak didukung
+
+Web view, editor kustom, debugger, task, penyedia source control, notebook, test, chat, dan model bahasa.
+
+- Event yang tidak didukung tidak pernah terpicu.
+- Panggilan `register…` yang tidak didukung tidak melakukan apa pun, dan namanya muncul di output.
+- Fungsi lain yang tidak didukung memunculkan error berisi namanya.

@@ -1,0 +1,36 @@
+## Install a theme or an extension
+
+1. Open **Extensions** in the side bar.
+2. Search [Open VSX](https://open-vsx.org), or choose **Themes**, **Snippets**, or **All**.
+3. Open an entry. Its page says what works in Lace Code before you install it.
+4. Tap **Install**.
+
+Color themes, icon themes, and snippets work without Termux. Choose between installed themes with **Color Theme** and **File Icon Theme** in the gear menu. A color theme changes the whole app, not only the code.
+
+A `.vsix` file on your phone works too: use **Install from VSIX…**. Lace Code does not use the Marketplace of Microsoft, because its terms limit it to products of Microsoft.
+
+## Turn on an extension with a program
+
+Extensions such as Prettier and ESLint contain a program. It runs in Termux and needs Node.js:
+
+```bash
+pkg install nodejs
+```
+
+After the installation the program is off. Tap **Turn on** on the page of the extension. It then runs in folders that you trust.
+
+A running extension can read and change every file in Termux, and Lace Code cannot limit it. Turn on only what you trust.
+
+## Use what it adds
+
+- Its commands are in the Command Palette.
+- **Extension actions…** lists what it offers for the open file.
+- Its panels have their own entry in the side bar.
+
+If an extension fails, its page shows the error and its output. **Restart Extensions** starts all of them again.
+
+## What does not work
+
+Lace Code supports a part of the VS Code API. Extensions that are built around web pages, debuggers, or notebooks do not work. [Extension API](/en/docs/extension-api) has the list.
+
+If nothing fits, [write one yourself](/en/docs/write-extension).

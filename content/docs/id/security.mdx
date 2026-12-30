@@ -1,0 +1,46 @@
+Lace Code bisa melindungi jalur ke file Anda. Lace Code tidak bisa melindungi Anda dari program yang sudah Anda izinkan berjalan. Halaman ini menjelaskan batasnya.
+
+## Folder baru belum dipercaya
+
+Pengaturan di dalam folder bisa membuat suatu alat menjalankan program. Git, misalnya, menjalankan hook. Karena itu, di folder baru Lace Code tidak menjalankan Git, task, server bahasa, agent, maupun extension sampai Anda mengetuk **Percayai**. Sebelum itu, isinya tetap bisa dibaca dan diedit.
+
+## Koneksi tetap di dalam ponsel
+
+Aplikasi dan `lace-host` berkomunikasi lewat port lokal. Aplikasi lain di ponsel bisa melihat bahwa port itu terbuka, tetapi tidak bisa memakainya. Kedua sisi harus membuktikan bahwa mereka tahu sebuah rahasia, dan rahasia itu hanya berlaku untuk satu koneksi.
+
+Data di koneksi ini tidak dienkripsi, karena tidak keluar dari ponsel. Aplikasi dengan akses root bisa membacanya. Koneksi ke server memakai `ssh`, yang mengenkripsinya.
+
+## API key dan login
+
+- API key untuk agent bawaan dan login GitHub Copilot dienkripsi dengan Android Keystore. Keduanya tidak ditulis ke penyimpanan Termux.
+- Selama agent bekerja, API key ada di memori prosesnya di Termux, atau di server jika agent dipakai di sana.
+- Lace Code tidak menyimpan login Git, dan tidak membaca login OpenCode atau Gemini CLI.
+
+## Agent dan extension tidak dibatasi sandbox
+
+Agent, atau extension yang berisi program, bisa melakukan semua yang bisa dilakukan Termux. Itu termasuk membaca proyek lain dan kunci SSH Anda. Lace Code bertanya sebelum menjalankan extension, dan agent bawaannya bertanya sebelum bertindak, tergantung [modenya](/id/docs/agents#tentukan-batas-wewenangnya). Pertanyaan ini mencegah kecelakaan, tetapi tidak menghalangi program yang memang berniat merusak.
+
+- Nyalakan hanya extension yang sumbernya Anda percayai.
+- Lakukan commit sebelum memberi agent tugas besar.
+- Pakai mode **Ask** untuk proyek yang belum Anda kenal.
+
+## Data yang keluar dari ponsel
+
+Lace Code tidak memakai akun dan tidak mengirim telemetri. Internet dipakai untuk:
+
+- Open VSX, saat Anda mencari, memasang, atau memperbarui extension
+- layanan agent Anda, yang menerima pesan dan bagian proyek yang dibaca agent
+- GitHub, saat Anda memakai GitHub Copilot
+- halaman web yang dibuka agent
+
+Git, `ssh`, dan program lain di Termux membuat koneksinya sendiri. Cadangan Android tidak menyertakan data aplikasi ini.
+
+## Izin aplikasi
+
+| Izin | Alasan |
+|---|---|
+| Menjalankan perintah di Termux | Menjalankan `lace-host` |
+| Internet | Koneksi lokal, Open VSX, dan agent |
+| Layanan latar depan, notifikasi | Memberi tahu saat agent selesai atau butuh jawaban |
+
+Lace Code tidak meminta akses ke semua file.

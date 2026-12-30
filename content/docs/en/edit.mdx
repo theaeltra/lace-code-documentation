@@ -1,0 +1,51 @@
+## Save, and what happens when you do not
+
+A dot on a tab means that the file has changes that you have not saved. Save with **⋮** and then **Save**, or press Ctrl+S.
+
+Unsaved text survives when the app or the phone stops. It reaches your project only when you save, so Git and your programs do not see it before that.
+
+## Use the key row
+
+The row above the keyboard has the keys that a phone keyboard lacks: Esc, Tab, Ctrl, Alt, the arrows, and symbols.
+
+- Tap **Ctrl**, then a letter. Ctrl applies to that one key.
+- Tap **Ctrl** twice to keep it on. Tap it again to release it.
+- Hold an arrow to repeat it.
+
+**Key Row** in the gear menu changes the keys and their order, or hides the row.
+
+## Change several places at once
+
+- Put the cursor in a word and press Ctrl+D. Each press selects the next place with the same word. What you type then goes to all of them.
+- Tap **Alt** in the key row, then tap in the text, to add a cursor there.
+
+## Get to a file or a line
+
+Tap the file name in the title bar to open Quick Open. What you type first decides what it finds:
+
+| Type | To find |
+|---|---|
+| `main` | Files with this name |
+| `:12` | Line 12 |
+| `@open` | A symbol of the file, such as a function |
+| `>save` | A command |
+
+To search the text of all files, open **Search** in the side bar. It follows `.gitignore`, and it can replace as well.
+
+## When a file changed on disk
+
+Git, an agent, or another program can change a file that is open. If you have no unsaved text, Lace Code loads the new version. Otherwise it asks:
+
+- **Compare** shows both versions, and you choose for each change.
+- **Keep mine** keeps your text. It replaces the file when you save.
+- **Use disk version** drops your unsaved text.
+
+## Preview Markdown
+
+Open a Markdown file and tap the button at the right end of the tabs, or press Ctrl+Shift+V. The preview shows unsaved text too. Pictures come from the project only. A picture from the web appears as a link and is not loaded.
+
+## Large files
+
+Highlighting turns off when a file is larger than 2 MB, or has a line with more than 10,000 characters. Editing still works.
+
+[Shortcuts and gestures](/en/docs/shortcuts) lists everything else that your fingers and a hardware keyboard can do.

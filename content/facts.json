@@ -1,0 +1,786 @@
+{
+  "version": "0.3.1",
+  "minSdk": 26,
+  "termux": "0.109",
+  "services": [
+    "Claude",
+    "OpenAI",
+    "Gemini",
+    "OpenRouter",
+    "DeepSeek",
+    "Groq",
+    "xAI"
+  ],
+  "languageServers": [
+    {
+      "name": "TypeScript",
+      "languages": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact"
+      ],
+      "install": "pkg install -y nodejs && npm install -g typescript@6 typescript-language-server"
+    },
+    {
+      "name": "clangd",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "install": "pkg install -y clang"
+    },
+    {
+      "name": "rust-analyzer",
+      "languages": [
+        "rust"
+      ],
+      "install": "pkg install -y rust-analyzer"
+    },
+    {
+      "name": "Pyright",
+      "languages": [
+        "python"
+      ],
+      "install": "pkg install -y nodejs && npm install -g pyright"
+    },
+    {
+      "name": "JSON",
+      "languages": [
+        "json",
+        "jsonc"
+      ],
+      "install": "pkg install -y nodejs && npm install -g vscode-langservers-extracted"
+    },
+    {
+      "name": "HTML",
+      "languages": [
+        "html"
+      ],
+      "install": "pkg install -y nodejs && npm install -g vscode-langservers-extracted"
+    },
+    {
+      "name": "CSS",
+      "languages": [
+        "css",
+        "scss",
+        "less"
+      ],
+      "install": "pkg install -y nodejs && npm install -g vscode-langservers-extracted"
+    }
+  ],
+  "shortcuts": [
+    {
+      "command": "workbench.action.showCommands",
+      "title": {
+        "en": "Command Palette",
+        "id": "Command Palette"
+      },
+      "keys": "Ctrl+Shift+P"
+    },
+    {
+      "command": "workbench.action.quickOpen",
+      "title": {
+        "en": "Go to File…",
+        "id": "Buka File Cepat…"
+      },
+      "keys": "Ctrl+P"
+    },
+    {
+      "command": "workbench.action.gotoLine",
+      "title": {
+        "en": "Go to Line…",
+        "id": "Ke Baris…"
+      },
+      "keys": "Ctrl+G"
+    },
+    {
+      "command": "workbench.action.gotoSymbol",
+      "title": {
+        "en": "Go to Symbol…",
+        "id": "Ke Simbol…"
+      },
+      "keys": "Ctrl+Shift+O"
+    },
+    {
+      "command": "workbench.action.navigateBack",
+      "title": {
+        "en": "Go Back",
+        "id": "Kembali ke Posisi Sebelumnya"
+      },
+      "keys": "Ctrl+Alt+-"
+    },
+    {
+      "command": "workbench.action.navigateForward",
+      "title": {
+        "en": "Go Forward",
+        "id": "Maju ke Posisi Berikutnya"
+      },
+      "keys": "Ctrl+Shift+-"
+    },
+    {
+      "command": "workbench.action.files.openFolder",
+      "title": {
+        "en": "Open Folder",
+        "id": "Buka Folder"
+      },
+      "keys": "Ctrl+O"
+    },
+    {
+      "command": "workbench.action.files.save",
+      "title": {
+        "en": "Save",
+        "id": "Simpan"
+      },
+      "keys": "Ctrl+S"
+    },
+    {
+      "command": "workbench.action.closeActiveEditor",
+      "title": {
+        "en": "Close Editor",
+        "id": "Tutup Editor"
+      },
+      "keys": "Ctrl+W"
+    },
+    {
+      "command": "workbench.action.nextEditor",
+      "title": {
+        "en": "Open Next Editor",
+        "id": "Editor Berikutnya"
+      },
+      "keys": "Ctrl+PageDown"
+    },
+    {
+      "command": "workbench.action.previousEditor",
+      "title": {
+        "en": "Open Previous Editor",
+        "id": "Editor Sebelumnya"
+      },
+      "keys": "Ctrl+PageUp"
+    },
+    {
+      "command": "workbench.action.toggleSidebarVisibility",
+      "title": {
+        "en": "Toggle Side Bar",
+        "id": "Buka/Tutup Side Bar"
+      },
+      "keys": "Ctrl+B"
+    },
+    {
+      "command": "workbench.view.explorer",
+      "title": {
+        "en": "Show Explorer",
+        "id": "Tampilkan Explorer"
+      },
+      "keys": "Ctrl+Shift+E"
+    },
+    {
+      "command": "workbench.view.search",
+      "title": {
+        "en": "Find in Files",
+        "id": "Cari di semua file"
+      },
+      "keys": "Ctrl+Shift+F"
+    },
+    {
+      "command": "workbench.action.replaceInFiles",
+      "title": {
+        "en": "Replace in Files",
+        "id": "Ganti di semua file"
+      },
+      "keys": "Ctrl+Shift+H"
+    },
+    {
+      "command": "workbench.view.scm",
+      "title": {
+        "en": "Show Source Control",
+        "id": "Tampilkan Source Control"
+      },
+      "keys": "Ctrl+Shift+G"
+    },
+    {
+      "command": "workbench.view.extensions",
+      "title": {
+        "en": "Show Extensions",
+        "id": "Tampilkan Extensions"
+      },
+      "keys": "Ctrl+Shift+X"
+    },
+    {
+      "command": "undo",
+      "title": {
+        "en": "Undo",
+        "id": "Undo"
+      },
+      "keys": "Ctrl+Z"
+    },
+    {
+      "command": "redo",
+      "title": {
+        "en": "Redo",
+        "id": "Redo"
+      },
+      "keys": "Ctrl+Shift+Z"
+    },
+    {
+      "command": "editor.action.selectAll",
+      "title": {
+        "en": "Select All",
+        "id": "Pilih Semua"
+      },
+      "keys": "Ctrl+A"
+    },
+    {
+      "command": "editor.action.toggleWordWrap",
+      "title": {
+        "en": "Toggle Word Wrap",
+        "id": "Aktifkan/Matikan Word Wrap"
+      },
+      "keys": "Alt+Z"
+    },
+    {
+      "command": "actions.find",
+      "title": {
+        "en": "Find",
+        "id": "Cari"
+      },
+      "keys": "Ctrl+F"
+    },
+    {
+      "command": "editor.action.startFindReplaceAction",
+      "title": {
+        "en": "Find and Replace",
+        "id": "Cari dan Ganti"
+      },
+      "keys": "Ctrl+H"
+    },
+    {
+      "command": "markdown.showPreview",
+      "title": {
+        "en": "Markdown: Preview",
+        "id": "Markdown: Preview"
+      },
+      "keys": "Ctrl+Shift+V"
+    },
+    {
+      "command": "editor.action.nextMatchFindAction",
+      "title": {
+        "en": "Find Next",
+        "id": "Cari Berikutnya"
+      },
+      "keys": "F3"
+    },
+    {
+      "command": "editor.action.previousMatchFindAction",
+      "title": {
+        "en": "Find Previous",
+        "id": "Cari Sebelumnya"
+      },
+      "keys": "Shift+F3"
+    },
+    {
+      "command": "editor.action.commentLine",
+      "title": {
+        "en": "Toggle Line Comment",
+        "id": "Jadikan Komentar atau Batalkan"
+      },
+      "keys": "Ctrl+/"
+    },
+    {
+      "command": "editor.action.moveLinesUpAction",
+      "title": {
+        "en": "Move Line Up",
+        "id": "Pindahkan Baris ke Atas"
+      },
+      "keys": "Alt+↑"
+    },
+    {
+      "command": "editor.action.moveLinesDownAction",
+      "title": {
+        "en": "Move Line Down",
+        "id": "Pindahkan Baris ke Bawah"
+      },
+      "keys": "Alt+↓"
+    },
+    {
+      "command": "editor.action.copyLinesUpAction",
+      "title": {
+        "en": "Copy Line Up",
+        "id": "Salin Baris ke Atas"
+      },
+      "keys": "Shift+Alt+↑"
+    },
+    {
+      "command": "editor.action.copyLinesDownAction",
+      "title": {
+        "en": "Copy Line Down",
+        "id": "Salin Baris ke Bawah"
+      },
+      "keys": "Shift+Alt+↓"
+    },
+    {
+      "command": "editor.action.deleteLines",
+      "title": {
+        "en": "Delete Line",
+        "id": "Hapus Baris"
+      },
+      "keys": "Ctrl+Shift+K"
+    },
+    {
+      "command": "editor.action.insertLineAfter",
+      "title": {
+        "en": "Insert Line Below",
+        "id": "Sisipkan Baris di Bawah"
+      },
+      "keys": "Ctrl+Enter"
+    },
+    {
+      "command": "editor.action.insertLineBefore",
+      "title": {
+        "en": "Insert Line Above",
+        "id": "Sisipkan Baris di Atas"
+      },
+      "keys": "Ctrl+Shift+Enter"
+    },
+    {
+      "command": "editor.action.indentLines",
+      "title": {
+        "en": "Indent Line",
+        "id": "Tambah Indentasi"
+      },
+      "keys": "Ctrl+]"
+    },
+    {
+      "command": "editor.action.outdentLines",
+      "title": {
+        "en": "Outdent Line",
+        "id": "Kurangi Indentasi"
+      },
+      "keys": "Ctrl+["
+    },
+    {
+      "command": "editor.action.addSelectionToNextFindMatch",
+      "title": {
+        "en": "Add Next Occurrence",
+        "id": "Pilih Kata Sama Berikutnya"
+      },
+      "keys": "Ctrl+D"
+    },
+    {
+      "command": "editor.action.selectHighlights",
+      "title": {
+        "en": "Select All Occurrences",
+        "id": "Pilih Semua Kata yang Sama"
+      },
+      "keys": "Ctrl+Shift+L"
+    },
+    {
+      "command": "editor.action.insertCursorAbove",
+      "title": {
+        "en": "Add Cursor Above",
+        "id": "Tambah Kursor di Atas"
+      },
+      "keys": "Ctrl+Alt+↑"
+    },
+    {
+      "command": "editor.action.insertCursorBelow",
+      "title": {
+        "en": "Add Cursor Below",
+        "id": "Tambah Kursor di Bawah"
+      },
+      "keys": "Ctrl+Alt+↓"
+    },
+    {
+      "command": "editor.action.jumpToBracket",
+      "title": {
+        "en": "Go to Bracket",
+        "id": "Ke Pasangan Kurung"
+      },
+      "keys": "Ctrl+Shift+\\"
+    },
+    {
+      "command": "editor.fold",
+      "title": {
+        "en": "Fold",
+        "id": "Lipat"
+      },
+      "keys": "Ctrl+Shift+["
+    },
+    {
+      "command": "editor.unfold",
+      "title": {
+        "en": "Unfold",
+        "id": "Buka Lipatan"
+      },
+      "keys": "Ctrl+Shift+]"
+    },
+    {
+      "command": "copyFilePath",
+      "title": {
+        "en": "Copy Path",
+        "id": "Salin Path"
+      },
+      "keys": "Shift+Alt+C"
+    },
+    {
+      "command": "workbench.action.togglePanel",
+      "title": {
+        "en": "Toggle Panel",
+        "id": "Toggle Panel"
+      },
+      "keys": "Ctrl+J"
+    },
+    {
+      "command": "workbench.action.terminal.toggleTerminal",
+      "title": {
+        "en": "Toggle Terminal",
+        "id": "Toggle Terminal"
+      },
+      "keys": "Ctrl+`"
+    },
+    {
+      "command": "workbench.action.terminal.new",
+      "title": {
+        "en": "New Terminal",
+        "id": "Terminal Baru"
+      },
+      "keys": "Ctrl+Shift+`"
+    },
+    {
+      "command": "workbench.action.tasks.build",
+      "title": {
+        "en": "Run Build Task",
+        "id": "Jalankan Build Task"
+      },
+      "keys": "Ctrl+Shift+B"
+    },
+    {
+      "command": "lace.agentPanel",
+      "title": {
+        "en": "Toggle Agent Panel",
+        "id": "Buka atau Tutup Panel Agent"
+      },
+      "keys": "Ctrl+Alt+I"
+    },
+    {
+      "command": "editor.action.triggerSuggest",
+      "title": {
+        "en": "Show Suggestions",
+        "id": "Tampilkan saran"
+      },
+      "keys": "Ctrl+Space"
+    },
+    {
+      "command": "editor.action.revealDefinition",
+      "title": {
+        "en": "Go to Definition",
+        "id": "Go to Definition"
+      },
+      "keys": "F12"
+    },
+    {
+      "command": "editor.action.goToReferences",
+      "title": {
+        "en": "Go to References",
+        "id": "Go to References"
+      },
+      "keys": "Shift+F12"
+    },
+    {
+      "command": "editor.action.rename",
+      "title": {
+        "en": "Rename Symbol",
+        "id": "Rename Symbol"
+      },
+      "keys": "F2"
+    },
+    {
+      "command": "editor.action.formatDocument",
+      "title": {
+        "en": "Format Document",
+        "id": "Format Document"
+      },
+      "keys": "Shift+Alt+F"
+    },
+    {
+      "command": "editor.action.quickFix",
+      "title": {
+        "en": "Quick Fix…",
+        "id": "Quick Fix…"
+      },
+      "keys": "Ctrl+."
+    },
+    {
+      "command": "workbench.actions.view.problems",
+      "title": {
+        "en": "Problems",
+        "id": "Problems"
+      },
+      "keys": "Ctrl+Shift+M"
+    },
+    {
+      "command": "workbench.action.openSettings",
+      "title": {
+        "en": "Settings",
+        "id": "Pengaturan"
+      },
+      "keys": "Ctrl+,"
+    }
+  ],
+  "extensionApi": [
+    {
+      "name": "env",
+      "members": [
+        "appHost",
+        "appName",
+        "appRoot",
+        "asExternalUri",
+        "clipboard",
+        "isAppPortable",
+        "isNewAppInstall",
+        "isTelemetryEnabled",
+        "language",
+        "logLevel",
+        "machineId",
+        "openExternal",
+        "sessionId",
+        "shell",
+        "uiKind",
+        "uriScheme"
+      ]
+    },
+    {
+      "name": "commands",
+      "members": [
+        "executeCommand",
+        "getCommands",
+        "registerCommand",
+        "registerTextEditorCommand"
+      ]
+    },
+    {
+      "name": "window",
+      "members": [
+        "activeColorTheme",
+        "activeTextEditor",
+        "createInputBox",
+        "createOutputChannel",
+        "createQuickPick",
+        "createStatusBarItem",
+        "createTerminal",
+        "createTextEditorDecorationType",
+        "createTreeView",
+        "onDidChangeActiveTextEditor",
+        "onDidChangeTextEditorSelection",
+        "onDidChangeVisibleTextEditors",
+        "onDidCloseTerminal",
+        "onDidOpenTerminal",
+        "registerTreeDataProvider",
+        "setStatusBarMessage",
+        "showErrorMessage",
+        "showInformationMessage",
+        "showInputBox",
+        "showQuickPick",
+        "showTextDocument",
+        "showWarningMessage",
+        "showWorkspaceFolderPick",
+        "state",
+        "tabGroups",
+        "terminals",
+        "visibleTextEditors",
+        "withProgress",
+        "withScmProgress"
+      ]
+    },
+    {
+      "name": "workspace",
+      "members": [
+        "applyEdit",
+        "asRelativePath",
+        "createFileSystemWatcher",
+        "decode",
+        "encode",
+        "findFiles",
+        "fs",
+        "getConfiguration",
+        "getWorkspaceFolder",
+        "isTrusted",
+        "name",
+        "onDidChangeConfiguration",
+        "onDidChangeTextDocument",
+        "onDidCloseTextDocument",
+        "onDidOpenTextDocument",
+        "onDidSaveTextDocument",
+        "onWillSaveTextDocument",
+        "openTextDocument",
+        "registerTextDocumentContentProvider",
+        "rootPath",
+        "saveAll",
+        "save",
+        "textDocuments",
+        "workspaceFolders"
+      ]
+    },
+    {
+      "name": "languages",
+      "members": [
+        "createDiagnosticCollection",
+        "getDiagnostics",
+        "getLanguages",
+        "match",
+        "onDidChangeDiagnostics",
+        "registerCodeActionsProvider",
+        "registerCompletionItemProvider",
+        "registerDefinitionProvider",
+        "registerDocumentFormattingEditProvider",
+        "registerDocumentRangeFormattingEditProvider",
+        "registerHoverProvider",
+        "registerReferenceProvider",
+        "registerRenameProvider",
+        "registerSignatureHelpProvider"
+      ]
+    },
+    {
+      "name": "extensions",
+      "members": [
+        "getExtension"
+      ]
+    },
+    {
+      "name": "l10n",
+      "members": [
+        "bundle",
+        "t"
+      ]
+    },
+    {
+      "name": "Classes",
+      "members": [
+        "CallHierarchyIncomingCall",
+        "CallHierarchyItem",
+        "CallHierarchyOutgoingCall",
+        "CancellationError",
+        "CancellationTokenSource",
+        "CodeActionKind",
+        "CodeAction",
+        "CodeLens",
+        "ColorInformation",
+        "ColorPresentation",
+        "Color",
+        "CompletionItem",
+        "CompletionList",
+        "CustomExecution",
+        "DiagnosticRelatedInformation",
+        "Diagnostic",
+        "Disposable",
+        "DocumentDropOrPasteEditKind",
+        "DocumentHighlight",
+        "DocumentLink",
+        "DocumentSymbol",
+        "EvaluatableExpression",
+        "EventEmitter",
+        "FileDecoration",
+        "FileSystemError",
+        "FoldingRange",
+        "Hover",
+        "InlayHintLabelPart",
+        "InlayHint",
+        "InlineCompletionItem",
+        "InlineCompletionList",
+        "InlineValueEvaluatableExpression",
+        "InlineValueText",
+        "InlineValueVariableLookup",
+        "LinkedEditingRanges",
+        "Location",
+        "MarkdownString",
+        "ParameterInformation",
+        "Position",
+        "ProcessExecution",
+        "Range",
+        "RelativePattern",
+        "SelectionRange",
+        "Selection",
+        "SemanticTokensBuilder",
+        "SemanticTokensEdit",
+        "SemanticTokensEdits",
+        "SemanticTokensLegend",
+        "SemanticTokens",
+        "ShellExecution",
+        "SignatureHelp",
+        "SignatureInformation",
+        "SnippetString",
+        "SnippetTextEdit",
+        "SymbolInformation",
+        "TabInputCustom",
+        "TabInputNotebookDiff",
+        "TabInputNotebook",
+        "TabInputTerminal",
+        "TabInputTextDiff",
+        "TabInputText",
+        "TabInputWebview",
+        "TaskGroup",
+        "Task",
+        "TelemetryTrustedValue",
+        "TerminalLink",
+        "TerminalProfile",
+        "TextEdit",
+        "ThemeColor",
+        "ThemeIcon",
+        "TreeItem",
+        "TypeHierarchyItem",
+        "Uri",
+        "WorkspaceEdit"
+      ]
+    },
+    {
+      "name": "Enums",
+      "members": [
+        "CodeActionTriggerKind",
+        "ColorThemeKind",
+        "CompletionItemKind",
+        "CompletionItemTag",
+        "CompletionTriggerKind",
+        "ConfigurationTarget",
+        "DecorationRangeBehavior",
+        "DiagnosticSeverity",
+        "DiagnosticTag",
+        "DocumentHighlightKind",
+        "DocumentPasteTriggerKind",
+        "EndOfLine",
+        "ExtensionKind",
+        "ExtensionMode",
+        "FileChangeType",
+        "FilePermission",
+        "FileType",
+        "FoldingRangeKind",
+        "IndentAction",
+        "InlayHintKind",
+        "InlineCompletionTriggerKind",
+        "InputBoxValidationSeverity",
+        "LogLevel",
+        "OverviewRulerLane",
+        "ProgressLocation",
+        "QuickInputButtonLocation",
+        "QuickInputButtons",
+        "QuickPickItemKind",
+        "SignatureHelpTriggerKind",
+        "StatusBarAlignment",
+        "SymbolKind",
+        "SymbolTag",
+        "SyntaxTokenType",
+        "TerminalExitReason",
+        "TerminalLocation",
+        "TextDocumentChangeReason",
+        "TextDocumentSaveReason",
+        "TextEditorCursorStyle",
+        "TextEditorLineNumbersStyle",
+        "TextEditorRevealType",
+        "TextEditorSelectionChangeKind",
+        "TreeItemCheckboxState",
+        "TreeItemCollapsibleState",
+        "UIKind",
+        "ViewColumn"
+      ]
+    }
+  ]
+}

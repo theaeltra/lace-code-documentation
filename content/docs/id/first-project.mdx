@@ -1,0 +1,65 @@
+Anda akan membuat skrip kecil yang menghitung file di foldernya, menjalankannya dengan satu ketukan, lalu menyimpannya di Git. [Pasang Lace Code](/id/docs/install) terlebih dahulu.
+
+## Buat proyek
+
+1. Di layar awal, ketuk **Project Baru**.
+2. Buka folder tempat proyek akan disimpan, misalnya `projects` di home Termux.
+3. Isi nama `counter`, lalu ketuk **Buat di sini**.
+
+Proyek yang masih kosong terbuka. Proyek yang dibuat di Lace Code langsung dipercaya, jadi Git dan alat lain boleh berjalan di dalamnya.
+
+## Tulis skrip
+
+1. Ketuk **☰** untuk membuka side bar berisi Explorer.
+2. Ketuk **File Baru** di bagian atas Explorer, lalu isi `count.sh`.
+3. Ketik atau tempelkan teks ini:
+
+```bash
+total=0
+for file in *; do
+	echo "$file"
+	total=$((total + 1))
+done
+echo "$total file"
+```
+
+Titik di tab menandakan file belum disimpan. Anda tidak perlu menyimpannya sekarang, karena langkah berikutnya akan melakukannya.
+
+## Jalankan dengan satu ketukan
+
+1. Ketuk **▷** di bar judul. Karena belum ada task, daftar **Jalankan Task…** terbuka.
+2. Ketuk **Tambah perintah**.
+3. Isi perintah `bash count.sh`, lalu simpan.
+4. Ketuk perintah baru itu di daftar.
+
+Lace Code menyimpan file, membuka terminal, dan menjalankan skrip. Hasilnya:
+
+```text
+count.sh
+1 file
+```
+
+Mulai sekarang **▷** menjalankan perintah yang sama lagi. Buat file kedua, lalu ketuk tombol itu: skrip menghitung 2 file.
+
+## Commit hasilnya
+
+Git berasal dari Termux. Jika Anda belum pernah memakainya di sana, jalankan baris berikut sekali di terminal, dengan nama dan alamat email Anda sendiri:
+
+```bash
+pkg install git
+git config --global user.name "Nama Anda"
+git config --global user.email "anda@example.com"
+```
+
+1. Buka side bar, lalu ketuk **Source Control**.
+2. Ketuk **Buat repository**. File Anda muncul di bawah **Changes**.
+3. Ketuk sebuah file untuk melihat isinya yang baru.
+4. Tulis pesan, misalnya `Hitung file`, lalu ketuk **Commit semua**.
+
+Daftarnya kosong lagi. Artinya, semua perubahan sudah tersimpan di Git.
+
+## Langkah selanjutnya
+
+- [Mengedit di layar sentuh](/id/docs/edit) membahas baris tombol, beberapa kursor, dan Quick Open.
+- [Completion dan masalah kode](/id/docs/language-servers) menjelaskan cara memasang server bahasa.
+- [Git](/id/docs/git) membahas branch dan GitHub.
