@@ -1,5 +1,7 @@
 Tap **✦** to open the chat. An agent reads your project, changes files, and runs commands. It works only in folders that you [trust](/en/docs/projects#decide-which-folders-to-trust).
 
+<AgentScreen />
+
 ## Choose an agent
 
 | Agent | What it needs |
@@ -63,6 +65,10 @@ An agent can do all that Termux can, also outside the project. Commit before a l
 - Attach the current file, selected text, terminal output, or an image with **Attach**. Type `@` to name a file.
 - Write rules for the project into `AGENTS.md`. Rules for all projects go into `~/.config/lace-code/AGENTS.md`.
 - Give it the address of a web page to read. It asks before it opens a site, except in **Auto** and **Full access**.
+
+## Let it run and test your website
+
+Lace's agent can start the server of your website in a terminal tab, read its errors, and use the page while you watch. This needs version 0.4.0 or later. [Preview your website](/en/docs/website) explains how.
 
 ## Use commands and skills
 

@@ -22,17 +22,17 @@ export const claims: Claim[] = [
     },
     doc: "edit",
     sources: ["README.md", `${app}/editor/EditorPainter.kt`, "crates/lace-editor/Cargo.toml"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
-    title: { en: "Terminals that stay", id: "Terminal yang bertahan" },
+    title: { en: "Terminals that keep running", id: "Terminal yang tetap berjalan" },
     text: {
-      en: "Your own shell from Termux, several at a time. They keep running when Lace Code closes, as long as Termux runs.",
-      id: "Shell Anda sendiri dari Termux, beberapa sekaligus. Terminal tetap berjalan saat Lace Code ditutup, selama Termux berjalan.",
+      en: "Your own shell from Termux, several at a time. Closing Lace Code does not stop them, as long as Termux runs.",
+      id: "Shell Anda sendiri dari Termux, beberapa sekaligus. Menutup Lace Code tidak menghentikannya, selama Termux berjalan.",
     },
     doc: "terminal",
     sources: ["README.md", "crates/lace-host/src/terminals.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     title: { en: "Git with your settings", id: "Git dengan pengaturan Anda" },
@@ -42,7 +42,7 @@ export const claims: Claim[] = [
     },
     doc: "git",
     sources: ["README.md", `${app}/workbench/SourceControl.kt`, "crates/lace-host/src/git/run.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     title: { en: "Language servers", id: "Server bahasa" },
@@ -52,7 +52,7 @@ export const claims: Claim[] = [
     },
     doc: "language-servers",
     sources: [`${app}/language/KnownServers.kt`, "crates/lace-host/src/lsp.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     title: { en: "AI agents you can check", id: "Agent AI yang bisa diperiksa" },
@@ -62,7 +62,17 @@ export const claims: Claim[] = [
     },
     doc: "agents",
     sources: ["README.md", `${app}/agent/ModelService.kt`, `${app}/workbench/TurnReview.kt`],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
+  },
+  {
+    title: { en: "Your website, inside the app", id: "Website Anda, di dalam aplikasi" },
+    text: {
+      en: "Build a website and see it without switching to a browser. It opens pages that run on this phone, at localhost.",
+      id: "Buat website dan lihat hasilnya tanpa pindah ke browser. Yang bisa dibuka adalah halaman di ponsel ini, di localhost.",
+    },
+    doc: "website",
+    sources: ["README.md", `${app}/workbench/WebPreview.kt`, "crates/lace-agent/src/tools/browser.rs"],
+    reviewed: "f96baa9",
   },
   {
     title: { en: "Servers over SSH", id: "Server lewat SSH" },
@@ -72,7 +82,7 @@ export const claims: Claim[] = [
     },
     doc: "ssh",
     sources: ["README.md", "crates/lace-host/src/ssh.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     title: { en: "Themes and extensions", id: "Tema dan extension" },
@@ -82,7 +92,7 @@ export const claims: Claim[] = [
     },
     doc: "extensions",
     sources: ["README.md", "extension-host/src/api.mjs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
 ];
 
@@ -90,28 +100,50 @@ type Point = { title: Text; text: Text };
 
 export const landing = {
   heroTitle: {
-    en: "Your Termux projects, in a real Android editor",
-    id: "Proyek Termux Anda, di editor Android sungguhan",
+    en: "Your Termux projects, in a native Android editor",
+    id: "Proyek Termux Anda, di editor Android native",
   },
   heroText: {
     en: "Write, run, and commit code on your phone. Your files and tools stay in Termux, and you never start an SSH server to reach them.",
     id: "Tulis, jalankan, dan commit kode di ponsel. File dan tool Anda tetap di Termux, dan Anda tidak perlu menyalakan server SSH untuk mengaksesnya.",
   },
-  diagram: {
-    app: { en: "Lace Code, the app you see", id: "Lace Code, aplikasi yang Anda lihat" },
-    host: { en: "Termux, where your code lives", id: "Termux, tempat kode Anda berada" },
-    caption: {
-      en: "A drawing of the idea, not a screenshot. The app and Termux are tied together by a small program that Lace Code installs.",
-      id: "Gambar konsep, bukan tangkapan layar. Aplikasi dan Termux disambungkan oleh program kecil yang dipasang Lace Code.",
-    },
+  heroNote: {
+    en: "The screens on this page are redrawn from the app, with example projects.",
+    id: "Layar di halaman ini digambar ulang dari aplikasi, dengan proyek contoh.",
   },
+  websiteNew: { en: "New in 0.4.0", id: "Baru di 0.4.0" },
+  website: [
+    {
+      title: { en: "Ask for it", id: "Minta agent menjalankannya" },
+      text: {
+        en: "Lace's agent starts the server in a terminal tab that you can watch and close.",
+        id: "Agent Lace menjalankan server di tab terminal yang bisa Anda lihat dan tutup.",
+      },
+    },
+    {
+      title: { en: "See the page", id: "Lihat halamannya" },
+      text: {
+        en: "The page opens in the place of the editor, with the errors of the server right below it.",
+        id: "Halaman terbuka di tempat editor, dan kesalahan server terlihat tepat di bawahnya.",
+      },
+    },
+    {
+      title: { en: "Let the agent try it", id: "Biarkan agent mencobanya" },
+      text: {
+        en: "It clicks, types, and takes pictures on the same page that you see.",
+        id: "Agent mengeklik, mengetik, dan mengambil gambar di halaman yang juga Anda lihat.",
+      },
+    },
+  ] satisfies Point[],
+  themesLabel: { en: "Theme of the screen", id: "Tema layar" },
+  more: { en: "Read more", id: "Selengkapnya" },
   howTitle: { en: "Set up once, then just open it", id: "Atur sekali, lalu tinggal buka" },
   how: [
     {
       title: { en: "Install both apps", id: "Pasang kedua aplikasi" },
       text: {
-        en: "Termux from GitHub or F-Droid, and the Lace Code APK from its releases.",
-        id: "Termux dari GitHub atau F-Droid, dan APK Lace Code dari halaman rilisnya.",
+        en: "Termux from GitHub or F-Droid, and the Lace Code APK from this page.",
+        id: "Termux dari GitHub atau F-Droid, dan APK Lace Code dari halaman ini.",
       },
     },
     {
@@ -129,8 +161,7 @@ export const landing = {
       },
     },
   ] satisfies Point[],
-  featuresTitle: { en: "What you can do with it", id: "Yang bisa Anda lakukan" },
-  safetyTitle: { en: "Know what it can touch", id: "Ketahui apa yang bisa diaksesnya" },
+  safetyTitle: { en: "What it can access", id: "Yang bisa diakses aplikasi" },
   safety: [
     {
       title: { en: "New folders start untrusted", id: "Folder baru belum dipercaya" },

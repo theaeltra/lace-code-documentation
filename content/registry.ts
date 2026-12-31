@@ -34,7 +34,7 @@ export const docs: DocMeta[] = [
     },
     section: "start",
     sources: ["docs/GUIDE.md", "app/build.gradle.kts", `${app}/setup/SetupScreen.kt`, ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "first-project",
@@ -45,7 +45,7 @@ export const docs: DocMeta[] = [
     },
     section: "start",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", `${app}/workbench/Commands.kt`, ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "projects",
@@ -56,7 +56,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", "crates/lace-host/src/files/trash.rs", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "edit",
@@ -67,7 +67,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "terminal",
@@ -78,7 +78,26 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", "docs/ARCHITECTURE.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
+  },
+  {
+    slug: "website",
+    title: { en: "Preview your website", id: "Melihat website Anda" },
+    summary: {
+      en: "See the website you build inside the app, and let the agent start and test it.",
+      id: "Melihat website buatan Anda di dalam aplikasi, dan meminta agent menjalankan serta mengujinya.",
+    },
+    section: "guides",
+    sources: [
+      "docs/GUIDE.md",
+      "docs/DESIGN.md",
+      `${app}/workbench/WebPreview.kt`,
+      `${app}/workbench/WebAddress.kt`,
+      "crates/lace-agent/src/tools/browser.rs",
+      "crates/lace-agent/src/tools/terminal.rs",
+      ...words,
+    ],
+    reviewed: "f96baa9",
   },
   {
     slug: "git",
@@ -89,7 +108,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "language-servers",
@@ -100,7 +119,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "README.md", `${app}/language/KnownServers.kt`],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "agents",
@@ -111,7 +130,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "README.md", `${app}/agent/ModelService.kt`, "crates/lace-agent/src/server.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "ssh",
@@ -122,7 +141,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/PROTOCOL.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "extensions",
@@ -133,7 +152,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/DESIGN.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "write-extension",
@@ -144,7 +163,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["app/src/main/assets/extension/GUIDE.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "troubleshooting",
@@ -155,7 +174,7 @@ export const docs: DocMeta[] = [
     },
     section: "guides",
     sources: ["docs/GUIDE.md", "docs/ARCHITECTURE.md", "README.md", ...words],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "requirements",
@@ -166,7 +185,7 @@ export const docs: DocMeta[] = [
     },
     section: "reference",
     sources: ["README.md", "docs/SPEC.md", "app/build.gradle.kts", "crates/lace-host/src/files/trash.rs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "shortcuts",
@@ -177,7 +196,7 @@ export const docs: DocMeta[] = [
     },
     section: "reference",
     sources: ["docs/DESIGN.md", `${app}/workbench/Commands.kt`],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "extension-api",
@@ -188,7 +207,7 @@ export const docs: DocMeta[] = [
     },
     section: "reference",
     sources: ["app/src/main/assets/extension/GUIDE.md", "extension-host/tools/supported.mjs"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "how-it-works",
@@ -199,7 +218,7 @@ export const docs: DocMeta[] = [
     },
     section: "concepts",
     sources: ["docs/ARCHITECTURE.md", "docs/PROTOCOL.md"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
   {
     slug: "security",
@@ -210,6 +229,6 @@ export const docs: DocMeta[] = [
     },
     section: "concepts",
     sources: ["README.md", "docs/SPEC.md", "docs/PROTOCOL.md", "app/src/main/AndroidManifest.xml"],
-    reviewed: "a467bc4",
+    reviewed: "f96baa9",
   },
 ];

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Icon } from "@/components/icon";
 import type { SearchEntry } from "@/lib/docs";
 import { ui, type Lang } from "@/lib/i18n";
 
 const MOST = 20;
 
-/** A word that begins with [word] counts more than one that only contains it: "rust" is also in "trust". */
+/** A word that begins with `word` counts more than one that only contains it: "rust" is also in "trust". */
 function weigh(text: string, word: string) {
   let isInside = false;
   for (let at = text.indexOf(word); at >= 0; at = text.indexOf(word, at + 1)) {
@@ -71,7 +72,7 @@ export function SearchDialog({ lang }: { lang: Lang }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  /** The arrows go through the input and the results. */
+  /** The up and down keys move between the input and the results. */
   const onArrow = (event: KeyboardEvent<HTMLDialogElement>) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (!step) return;
@@ -82,13 +83,10 @@ export function SearchDialog({ lang }: { lang: Lang }) {
   };
 
   const results = entries ? rank(entries, query) : [];
-  const message = hasFailed
-    ? ui.searchFailed[lang]
-    : !query.trim()
-      ? ui.searchEmpty[lang]
-      : entries && !results.length
-        ? ui.searchNone[lang]
-        : "";
+  let message = "";
+  if (hasFailed) message = ui.searchFailed[lang];
+  else if (!query.trim()) message = ui.searchEmpty[lang];
+  else if (entries && !results.length) message = ui.searchNone[lang];
 
   return (
     <>
@@ -98,10 +96,7 @@ export function SearchDialog({ lang }: { lang: Lang }) {
         aria-label={ui.searchHint[lang]}
         className="-mr-3 flex size-12 items-center justify-center text-muted hover:text-ink"
       >
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-          <circle cx="8.5" cy="8.5" r="5.5" />
-          <path d="m13 13 4.5 4.5" strokeLinecap="round" />
-        </svg>
+        <Icon name="search" />
       </button>
       <dialog
         ref={dialog}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { codeFont } from "@/lib/font";
+import { fontVariables } from "@/lib/font";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "404 · Lace Code" };
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "404 · Lace Code" };
 /** The language of an unknown address is not known, so this page speaks both. */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={codeFont.variable}>
+    <html lang="en" className={fontVariables}>
       <body>
         <main className="mx-auto max-w-xl px-4 py-20">
           <h1 className="text-3xl font-semibold tracking-tight">This page does not exist</h1>

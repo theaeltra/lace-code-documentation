@@ -29,6 +29,7 @@ Every page is available in both languages.
 | **Guides** | [Projects and files](content/docs/en/projects.mdx) | [Proyek dan file](content/docs/id/projects.mdx) |
 |  | [Edit on a touch screen](content/docs/en/edit.mdx) | [Mengedit di layar sentuh](content/docs/id/edit.mdx) |
 |  | [Terminal and tasks](content/docs/en/terminal.mdx) | [Terminal dan task](content/docs/id/terminal.mdx) |
+|  | [Preview your website](content/docs/en/website.mdx) | [Melihat website Anda](content/docs/id/website.mdx) |
 |  | [Git](content/docs/en/git.mdx) | [Git](content/docs/id/git.mdx) |
 |  | [Completion and problems](content/docs/en/language-servers.mdx) | [Completion dan masalah kode](content/docs/id/language-servers.mdx) |
 |  | [AI agents](content/docs/en/agents.mdx) | [Agent AI](content/docs/id/agents.mdx) |

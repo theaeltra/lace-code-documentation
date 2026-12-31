@@ -24,6 +24,10 @@ Agent, atau extension yang berisi program, bisa melakukan semua yang bisa dilaku
 - Lakukan commit sebelum memberi agent tugas besar.
 - Pakai mode **Ask** untuk proyek yang belum Anda kenal.
 
+## Preview website hanya membuka ponsel ini
+
+Preview menolak semua alamat selain `localhost` dan `127.0.0.1`. Halaman itu tidak bisa menjangkau aplikasi atau file Anda. Saat agent memakai halaman, semua isinya bisa dibaca dan ditekan, dan layanan agent Anda menerima apa yang dibaca agent. Jangan login di sana dengan akun yang penting.
+
 ## Data yang keluar dari ponsel
 
 Lace Code tidak memakai akun dan tidak mengirim telemetri. Internet dipakai untuk:
@@ -32,6 +36,7 @@ Lace Code tidak memakai akun dan tidak mengirim telemetri. Internet dipakai untu
 - layanan agent Anda, yang menerima pesan dan bagian proyek yang dibaca agent
 - GitHub, saat Anda memakai GitHub Copilot
 - halaman web yang dibuka agent
+- preview website, karena halaman dari server Anda bisa memuat sesuatu dari web
 
 Git, `ssh`, dan program lain di Termux membuat koneksinya sendiri. Cadangan Android tidak menyertakan data aplikasi ini.
 
@@ -40,7 +45,7 @@ Git, `ssh`, dan program lain di Termux membuat koneksinya sendiri. Cadangan Andr
 | Izin | Alasan |
 |---|---|
 | Menjalankan perintah di Termux | Menjalankan `lace-host` |
-| Internet | Koneksi lokal, Open VSX, dan agent |
+| Internet | Koneksi lokal, Open VSX, login ke GitHub, dan preview website |
 | Layanan latar depan, notifikasi | Memberi tahu saat agent selesai atau butuh jawaban |
 
 Lace Code tidak meminta akses ke semua file.

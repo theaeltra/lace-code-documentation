@@ -8,7 +8,7 @@
 
 Android menghentikan program di latar belakang untuk menghemat baterai dan memori. Matikan pengoptimalan baterai untuk Termux di pengaturan Android.
 
-Jika terminal memberi tahu bahwa shell dihentikan paksa, yang di Termux disebut signal 9, Android mungkin juga membatasi jumlah program yang boleh dijalankan sebuah aplikasi. Android 14 dan yang lebih baru punya opsi **Disable child process restrictions** di opsi developer. Namanya bisa berbeda jika ponsel Anda berbahasa Indonesia.
+Jika terminal memberi tahu bahwa program dihentikan paksa, yang di Termux disebut signal 9, Android mungkin juga membatasi jumlah program yang boleh dijalankan sebuah aplikasi. Android 14 dan yang lebih baru punya opsi **Disable child process restrictions** di opsi developer. Namanya bisa berbeda jika ponsel Anda berbahasa Indonesia.
 
 ## Git, server bahasa, atau extension tidak bekerja
 
@@ -17,6 +17,10 @@ Periksa apakah foldernya dipercaya lewat **Atur kepercayaan folder** di menu rod
 ## Tidak ada completion atau masalah kode
 
 Ketuk status bar. Baris **Language server** menyebut server untuk file itu, statusnya, dan pesannya jika gagal. Jika belum ada, [pasang servernya](/id/docs/language-servers#pasang-server).
+
+## Preview website tidak terbuka
+
+Periksa di terminal apakah servernya masih berjalan, dan cocokkan port-nya dengan alamat di preview. Lalu ketuk **Coba lagi**. Jika Lace Code menyebut Android System WebView tidak ada, nyalakan atau perbarui lewat pengaturan Android.
 
 ## Tidak bisa terhubung ke server
 

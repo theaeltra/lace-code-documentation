@@ -24,6 +24,10 @@ An agent, or an extension with a program, can do all that Termux can. That inclu
 - Commit before you give an agent a large task.
 - Keep the mode **Ask** for projects that you do not know well.
 
+## The website preview opens only this phone
+
+The preview refuses every address except `localhost` and `127.0.0.1`. The page cannot reach the app or your files. When the agent uses the page, everything on it can be read and pressed, and the service of your agent receives what the agent reads. Do not sign in there with an account that matters.
+
 ## What leaves the phone
 
 Lace Code has no account and no telemetry. It uses the internet for these things:
@@ -32,6 +36,7 @@ Lace Code has no account and no telemetry. It uses the internet for these things
 - the service of your agent, which receives your messages and the parts of the project that the agent reads
 - GitHub, when you use GitHub Copilot
 - web pages that the agent opens
+- the website preview, where a page of your server can load things from the web
 
 Git, `ssh`, and other programs in Termux make their own connections. The backup of Android does not include the data of the app.
 
@@ -40,7 +45,7 @@ Git, `ssh`, and other programs in Termux make their own connections. The backup 
 | Permission | Reason |
 |---|---|
 | Run commands in Termux | Starts `lace-host` |
-| Internet | The local connection, Open VSX, and agents |
+| Internet | The local connection, Open VSX, the sign-in to GitHub, and the website preview |
 | Foreground service, notifications | Tells you when an agent is done or needs an answer |
 
 Lace Code does not ask for access to all files.

@@ -8,7 +8,7 @@
 
 Android stops programs in the background to save battery and memory. Turn off battery optimization for Termux in the settings of Android.
 
-If a terminal says that its shell was killed, which Termux calls signal 9, Android may also limit how many programs an app can start. Android 14 and later have the switch **Disable child process restrictions** in the developer options.
+If a terminal says that its program was killed, which Termux calls signal 9, Android may also limit how many programs an app can start. Android 14 and later have the switch **Disable child process restrictions** in the developer options.
 
 ## Git, language servers, or extensions do nothing
 
@@ -17,6 +17,10 @@ Check whether the folder is trusted, with **Manage Folder Trust** in the gear me
 ## No completion or problems
 
 Tap the status bar. The row **Language server** names the server for the file, its state, and what it said when it failed. If it is missing, [install it](/en/docs/language-servers#install-a-server).
+
+## The website preview does not open
+
+Check in the terminal whether the server still runs, and compare the port with the address in the preview. Then tap **Try again**. If Lace Code says that Android System WebView is missing, turn it on or update it in the settings of Android.
 
 ## No connection to a server
 

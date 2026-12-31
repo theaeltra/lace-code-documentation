@@ -6,7 +6,7 @@ import { ui, type Lang } from "@/lib/i18n";
 
 export function SiteHeader({ lang }: { lang: Lang }) {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-canvas">
+    <header className="sticky top-0 z-10 bg-canvas">
       <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center px-4 text-sm">
         <Link href={`/${lang}`} className="mr-auto flex min-h-12 items-center gap-2 font-semibold">
           <Image src="/logo.svg" alt="" width={28} height={28} unoptimized />

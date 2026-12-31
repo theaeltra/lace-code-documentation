@@ -1,10 +1,11 @@
 decision	choice	why	evidence
 Where the text lives	The site has its own text; a script copies facts that change	GUIDE.md is for one reader and one language; versions and shortcuts would go stale	scripts/source.mjs check
-Source of truth	The last commit, a467bc4; the version shown is the last tag, 0.3.1	Readers install a release. The agent modes that came with 0.3.1 say so	content/registry.ts: reviewed
+Source of truth	The commit f96baa9 with the version 0.4.0	Readers install a release	content/registry.ts: reviewed
 Bundler	webpack	Turbopack has no build for android/arm64	Turbopack failed in Termux, webpack passed
 Rendering	All pages prerendered, on a server with Node	The start address redirects by Accept-Language	next build; / redirects to /id for id-ID
 Search	An index for each language, loaded when the search opens	No service and no key; about 50 kB before compression	24 queries against the served index
 Order of results	The start of a word counts more than its inside	"rust" also found "trust"	Found with the queries, then changed
-Hero	A drawing that is labelled as one	There are no real screenshots yet, and a false one would mislead	components/hero-drawing.tsx
-Not verified	Look in a browser, 360 px, Lighthouse	No browser that a script can drive is installed	Open
+Screens of the app	Redrawn in HTML and CSS, and the page says so	They stay sharp, follow the language and the theme, and show no private project names	components/app/screens.tsx
+Download	The button leads to the APK of the version in content/facts.json	A tap starts the download without a stop at GitHub	lib/site.ts; content-disposition: attachment for 0.3.0, 0.3.1, and 0.4.0
+Not verified	How the pages look, light mode, Lighthouse	The screenshots of the browser in Lace Code came out black; only sizes were measured, at 360, 820, and 1280 px	Open
 Moves between pages	instant = false for the pages of the docs	All of a page depends on its slug and it is static; a placeholder would flicker and cost the status 404	next dev without the warning; unknown page gives 404

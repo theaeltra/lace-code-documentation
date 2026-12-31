@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/icon";
 import { ui, type Lang } from "@/lib/i18n";
 
 export function CopyButton({ text, lang }: { text: string; lang: Lang }) {
@@ -14,8 +15,9 @@ export function CopyButton({ text, lang }: { text: string; lang: Lang }) {
     <button
       type="button"
       onClick={copy}
-      className="min-h-12 shrink-0 border-l border-line px-4 text-sm text-muted hover:text-ink"
+      className="flex min-h-12 shrink-0 items-center gap-2 border-l border-line px-4 text-sm text-muted hover:text-ink"
     >
+      <Icon name={isCopied ? "check" : "copy"} className="size-4" />
       <span aria-live="polite">{isCopied ? ui.copied[lang] : ui.copy[lang]}</span>
     </button>
   );

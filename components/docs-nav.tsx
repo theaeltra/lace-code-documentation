@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { sections } from "@/content/registry";
-import { listDocs } from "@/lib/docs";
+import { docs, sections } from "@/content/registry";
 import { ui, type Lang } from "@/lib/i18n";
 
 function PageList({ lang, current }: { lang: Lang; current: string }) {
@@ -8,14 +7,14 @@ function PageList({ lang, current }: { lang: Lang; current: string }) {
     <div key={section.id} className="mb-5">
       <p className="px-3 pb-1 text-sm font-semibold">{section.title[lang]}</p>
       <ul>
-        {listDocs()
+        {docs
           .filter((page) => page.section === section.id)
           .map(({ slug, title }) => (
             <li key={slug}>
               <Link
                 href={`/${lang}/docs/${slug}`}
                 aria-current={slug === current ? "page" : undefined}
-                className="flex min-h-12 items-center rounded-lg px-3 text-sm text-muted hover:text-ink aria-[current=page]:bg-active aria-[current=page]:text-ink lg:min-h-9"
+                className="flex min-h-12 items-center rounded-lg px-3 text-sm text-muted hover:text-ink aria-[current=page]:bg-field-rose aria-[current=page]:font-medium aria-[current=page]:text-coal lg:min-h-9"
               >
                 {title[lang]}
               </Link>

@@ -3,20 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { docComponents } from "@/components/doc-components";
 import { DocsNav } from "@/components/docs-nav";
-import { getDoc, listDocs } from "@/lib/docs";
+import { Icon } from "@/components/icon";
+import { docs } from "@/content/registry";
+import { getDoc } from "@/lib/docs";
 import { isLang, ui } from "@/lib/i18n";
 import { alternates } from "@/lib/site";
 
 type Props = PageProps<"/[lang]/docs/[slug]">;
 
-// All of a page depends on its slug, and it is static. A placeholder would only flicker, and cost the status 404.
+// With a loading placeholder, an unknown slug would answer with 200 instead of 404.
 export const instant = false;
 
-export const generateStaticParams = () => listDocs().map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => docs.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  const meta = listDocs().find((page) => page.slug === slug);
+  const meta = docs.find((page) => page.slug === slug);
   if (!isLang(lang) || !meta) return {};
   return {
     title: meta.title[lang],
@@ -34,25 +36,28 @@ export default async function DocPage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-4 lg:flex lg:gap-10">
       <DocsNav lang={lang} current={slug} />
       <article className="min-w-0 flex-1 py-8 lg:max-w-2xl">
-        <h1 className="text-3xl leading-tight font-semibold tracking-tight">{meta.title[lang]}</h1>
+        <h1 className="text-4xl leading-tight font-bold tracking-tight">{meta.title[lang]}</h1>
         <p className="mt-3 mb-8 text-lg leading-relaxed text-muted">{meta.summary[lang]}</p>
         <div className="prose">
           <Body components={docComponents(lang)} />
         </div>
         <nav aria-label={`${ui.previous[lang]}, ${ui.next[lang]}`} className="mt-14 grid gap-3 sm:grid-cols-2">
-          {[
-            { page: previous, label: ui.previous[lang], place: "" },
-            { page: next, label: ui.next[lang], place: "sm:col-start-2 sm:text-right" },
-          ].map(
-            ({ page, label, place }) =>
+          {([
+            { page: previous, label: ui.previous[lang], icon: "back", place: "" },
+            { page: next, label: ui.next[lang], icon: "forward", place: "flex-row-reverse text-right sm:col-start-2" },
+          ] as const).map(
+            ({ page, label, icon, place }) =>
               page && (
                 <Link
                   key={label}
                   href={`/${lang}/docs/${page.slug}`}
-                  className={`rounded-lg border border-line px-4 py-3 hover:border-accent ${place}`}
+                  className={`flex items-center gap-3 rounded-lg border border-line px-4 py-3 hover:border-accent ${place}`}
                 >
-                  <span className="block text-sm text-muted">{label}</span>
-                  <span className="font-medium">{page.title[lang]}</span>
+                  <Icon name={icon} className="size-4 text-muted" />
+                  <span className="flex-1">
+                    <span className="block text-sm text-muted">{label}</span>
+                    <span className="font-medium">{page.title[lang]}</span>
+                  </span>
                 </Link>
               ),
           )}

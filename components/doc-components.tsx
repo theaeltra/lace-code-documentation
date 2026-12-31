@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { isValidElement, type ReactNode } from "react";
+import * as screens from "@/components/app/screens";
 import { CopyButton } from "@/components/copy-button";
 import { facts, languageNames } from "@/lib/facts";
 import { ui, type Lang } from "@/lib/i18n";
@@ -26,6 +27,13 @@ const Keys = ({ keys }: { keys: string }) => (
   <kbd className="rounded border border-line bg-side px-1.5 py-0.5 font-mono text-[0.8125rem] whitespace-nowrap">{keys}</kbd>
 );
 
+/** Cuts off the lower part of the phone unless `isWhole` is set. */
+const Picture = ({ field, isWhole, children }: { field: string; isWhole?: boolean; children: ReactNode }) => (
+  <div className={`panel flex justify-center px-6 pt-8 ${field} ${isWhole ? "pb-8" : "h-96"}`}>
+    <div className="w-60">{children}</div>
+  </div>
+);
+
 /** What a page of the docs can use. The names of the facts are those of factText in lib/facts.ts. */
 export const docComponents = (lang: Lang): MDXComponents => ({
   a: ({ href = "", children }) => <Link href={href}>{children}</Link>,
@@ -34,6 +42,31 @@ export const docComponents = (lang: Lang): MDXComponents => ({
     <div className="overflow-x-auto">
       <table>{children}</table>
     </div>
+  ),
+  StartScreen: () => (
+    <Picture field="bg-field-rose">
+      <screens.StartScreen lang={lang} />
+    </Picture>
+  ),
+  ExplorerScreen: () => (
+    <Picture field="bg-field-butter">
+      <screens.ExplorerScreen lang={lang} />
+    </Picture>
+  ),
+  EditorScreen: () => (
+    <Picture field="bg-field-butter">
+      <screens.EditorScreen lang={lang} />
+    </Picture>
+  ),
+  AgentScreen: () => (
+    <Picture field="bg-field-mint">
+      <screens.AnswerScreen lang={lang} />
+    </Picture>
+  ),
+  PreviewScreen: () => (
+    <Picture field="bg-field-sky" isWhole>
+      <screens.PreviewScreen lang={lang} />
+    </Picture>
   ),
   Version: () => facts.version,
   TermuxVersion: () => facts.termux,

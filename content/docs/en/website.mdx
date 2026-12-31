@@ -1,0 +1,38 @@
+When you build a website, its server and its pages both run on your phone. Lace Code shows the page in the place of the editor, so you do not switch to a browser after each change.
+
+<PreviewScreen />
+
+## Open the page yourself
+
+1. Start the server of your website in the [terminal](/en/docs/terminal), for example with `npm run dev`.
+2. Tap the `localhost` address that the server prints, then tap **Open link**.
+
+You can also choose **Website: Preview** in the menu and enter the address. A number alone is a port, so `3000` opens `http://localhost:3000`.
+
+The bar above the page has the previous page, the address, **Reload page**, and **Open in browser**. Close the page to return to your code. Lace Code keeps the address for the next time.
+
+## Let the agent start the server
+
+Ask Lace's agent, for example: "Start this website and show it to me." The agent runs the server in a terminal tab that has the command as its name. A notice with **Show** takes you to that tab.
+
+- The agent reads the output, so it sees the errors of the server.
+- The server goes on after the agent has answered.
+- To end it, close its tab or ask the agent.
+
+The agent can read and stop only what it started in the same chat. If you start the server again by hand, the agent does not see its output.
+
+## Let the agent test the page
+
+Ask the agent to look at the page or to try a form. It can open the page, read the text and the errors, take a picture, click, type, and scroll. You see the same page while it works.
+
+In **Ask** and **Edit**, the agent asks before it uses a site, and you can allow that site for the whole chat. The [mode](/en/docs/agents#decide-how-much-it-may-do) decides what it asks before it starts a server.
+
+Keep Lace Code open while the agent uses the page. Starting and reading a server also works while the app is closed.
+
+## Limits
+
+- Only websites on this phone open, at `localhost` or `127.0.0.1`.
+- The preview does not work for [projects on a server](/en/docs/ssh) yet.
+- OpenCode and Gemini CLI do not have these tools.
+- The agent cannot choose files, download, or use what is inside a frame.
+- WebGL and video may be blank in the pictures that the agent takes.

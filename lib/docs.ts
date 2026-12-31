@@ -2,14 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import GithubSlugger from "github-slugger";
 import type { MDXContent } from "mdx/types";
-import { docs, type DocMeta } from "@/content/registry";
+import { docs } from "@/content/registry";
 import { factText } from "@/lib/facts";
 import type { Lang } from "@/lib/i18n";
 
 export type Section = { id: string; heading: string; text: string };
 export type SearchEntry = { href: string; page: string; heading: string; text: string };
-
-export const listDocs = () => docs;
 
 export async function getDoc(lang: Lang, slug: string) {
   const index = docs.findIndex((page) => page.slug === slug);
@@ -25,7 +23,7 @@ export async function getDoc(lang: Lang, slug: string) {
 }
 
 export function searchEntries(lang: Lang): SearchEntry[] {
-  return docs.flatMap((page: DocMeta) =>
+  return docs.flatMap((page) =>
     sections(lang, page.slug).map(({ id, heading, text }) => ({
       href: `/${lang}/docs/${page.slug}${id ? `#${id}` : ""}`,
       page: page.title[lang],
@@ -35,7 +33,7 @@ export function searchEntries(lang: Lang): SearchEntry[] {
   );
 }
 
-/** The text of a page, cut at its headings. The ids are those that rehype-slug gives. */
+/** The text of a page, cut at its headings. The ids have to match those of rehype-slug. */
 function sections(lang: Lang, slug: string): Section[] {
   const source = readFileSync(join(process.cwd(), "content", "docs", lang, `${slug}.mdx`), "utf8");
   const slugger = new GithubSlugger();

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { codeFont } from "@/lib/font";
+import { fontVariables } from "@/lib/font";
 import { isLang, langs, ui } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -33,7 +33,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} data-scroll-behavior="smooth" className={codeFont.variable}>
+    <html lang={lang} data-scroll-behavior="smooth" className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#content"

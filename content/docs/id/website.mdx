@@ -1,0 +1,38 @@
+Saat Anda membuat website, server dan halamannya sama-sama berjalan di ponsel. Lace Code menampilkan halaman itu di tempat editor, jadi Anda tidak perlu pindah ke browser setiap kali ada perubahan.
+
+<PreviewScreen />
+
+## Buka halamannya sendiri
+
+1. Jalankan server website Anda di [terminal](/id/docs/terminal), misalnya dengan `npm run dev`.
+2. Ketuk alamat `localhost` yang ditampilkan server, lalu ketuk **Buka tautan**.
+
+Anda juga bisa memilih **Website: Preview** di menu, lalu mengisi alamatnya. Angka saja berarti port, jadi `3000` membuka `http://localhost:3000`.
+
+Bar di atas halaman berisi halaman sebelumnya, alamat, **Muat ulang halaman**, dan **Buka di browser**. Tutup halaman untuk kembali ke kode. Lace Code menyimpan alamatnya untuk pemakaian berikutnya.
+
+## Minta agent menjalankan server
+
+Minta agent Lace, misalnya: "Jalankan website ini dan tampilkan." Agent menjalankan server di tab terminal yang diberi nama sesuai perintahnya. Pemberitahuan dengan tombol **Lihat** membawa Anda ke tab itu.
+
+- Agent membaca output-nya, jadi kesalahan server ikut terlihat.
+- Server tetap berjalan setelah agent selesai menjawab.
+- Untuk menghentikannya, tutup tab-nya atau minta agent.
+
+Agent hanya bisa membaca dan menghentikan server yang dijalankannya di obrolan yang sama. Jika Anda menjalankan ulang server secara manual, agent tidak melihat output-nya.
+
+## Minta agent menguji halaman
+
+Minta agent memeriksa halaman atau mencoba sebuah formulir. Agent bisa membuka halaman, membaca teks dan kesalahannya, mengambil gambar, mengeklik, mengetik, dan menggulir. Anda melihat halaman yang sama selama agent bekerja.
+
+Di mode **Ask** dan **Edit**, agent bertanya sebelum memakai sebuah situs, dan Anda bisa mengizinkannya untuk seluruh obrolan. [Mode](/id/docs/agents#tentukan-batas-wewenangnya) juga menentukan apakah agent bertanya sebelum menjalankan server.
+
+Biarkan Lace Code terbuka selama agent memakai halaman. Menjalankan dan membaca server tetap bisa dilakukan saat aplikasi ditutup.
+
+## Batasan
+
+- Hanya website di ponsel ini yang bisa dibuka, di `localhost` atau `127.0.0.1`.
+- Preview belum berfungsi untuk [proyek di server](/id/docs/ssh).
+- OpenCode dan Gemini CLI tidak punya alat ini.
+- Agent tidak bisa memilih file, mengunduh, atau memakai isi sebuah frame.
+- WebGL dan video mungkin kosong di gambar yang diambil agent.

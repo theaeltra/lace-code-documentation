@@ -1,0 +1,177 @@
+/* The screens of the app, redrawn. The colors are those of its themes. */
+:root,
+[data-app-theme="dark"] {
+  --app-frame: linear-gradient(150deg, #1e2c33, #1a1c1e 55%, #1c2529);
+  --app-card: #121314;
+  --app-side: #191a1b;
+  --app-raised: #2a2b2c;
+  --app-line: #2a2b2c;
+  --app-ink: #bfbfbf;
+  --app-muted: #8c8c8c;
+  --app-accent: #48a0c7;
+  --app-button: #297aa0;
+  --app-green: #73c991;
+  --app-keyword: #ff7b72;
+  --app-string: #a5d6ff;
+  --app-function: #d2a8ff;
+  --app-type: #ffa657;
+  --app-number: #79c0ff;
+}
+
+[data-app-theme="light"] {
+  --app-frame: linear-gradient(150deg, #d7e5f6, #f3f5fb 55%, #e1ebf8);
+  --app-card: #ffffff;
+  --app-side: #fafafd;
+  --app-raised: #eaeef3;
+  --app-line: #e4e5e7;
+  --app-ink: #202020;
+  --app-muted: #606060;
+  --app-accent: #0069cc;
+  --app-button: #0069cc;
+  --app-green: #116329;
+  --app-keyword: #cf222e;
+  --app-string: #0a3069;
+  --app-function: #8250df;
+  --app-type: #953800;
+  --app-number: #0550ae;
+}
+
+/* Catppuccin Frappé, a theme from Open VSX. */
+[data-app-theme="frappe"] {
+  --app-frame: linear-gradient(150deg, #45405a, #34344a 55%, #3b3850);
+  --app-card: #303446;
+  --app-side: #303446;
+  --app-raised: #414559;
+  --app-line: #51576d;
+  --app-ink: #c6d0f5;
+  --app-muted: #949cbb;
+  --app-accent: #ca9ee6;
+  --app-button: #7d5a96;
+  --app-green: #a6d189;
+  --app-keyword: #ca9ee6;
+  --app-string: #a6d189;
+  --app-function: #8caaee;
+  --app-type: #e5c890;
+  --app-number: #ef9f76;
+}
+
+/* A screen is 344 dp wide. --unit is one dp, and the sizes of Tailwind inside a phone are set from it. */
+.phone {
+  container-type: inline-size;
+  border-radius: 2.6rem;
+  background: #0b0c0d;
+  padding: 0.4rem;
+  box-shadow:
+    inset 0 0 0 1px #47494c,
+    0 1.5rem 3rem -1rem rgb(31 31 31 / 0.45);
+}
+
+.phone-screen {
+  --unit: calc(100cqw / 344);
+  --spacing: calc(var(--unit) * 4);
+  --text-xs: calc(var(--unit) * 11);
+  --text-sm: calc(var(--unit) * 12.5);
+  --text-base: calc(var(--unit) * 14.5);
+  --text-lg: calc(var(--unit) * 17);
+  --text-2xl: calc(var(--unit) * 27);
+  --radius-lg: calc(var(--unit) * 8);
+  --radius-xl: calc(var(--unit) * 12);
+  position: relative;
+  display: flex;
+  aspect-ratio: 344 / 748;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2.2rem;
+  background: var(--app-frame);
+  color: var(--app-ink);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  text-align: left;
+  transition: color 200ms;
+}
+
+.panel {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  color: var(--color-coal);
+}
+
+.panel :focus-visible {
+  outline-color: var(--color-coal);
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    border-radius: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--step, 0) * 90ms);
+  }
+
+  .write > * {
+    animation: write 260ms ease-out backwards;
+    animation-delay: calc(500ms + var(--line) * 75ms);
+  }
+
+  .steps > * {
+    animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .steps > :nth-child(2) {
+    animation-delay: 250ms;
+  }
+
+  .steps > :nth-child(3) {
+    animation-delay: 550ms;
+  }
+
+  .steps > :nth-child(4) {
+    animation-delay: 850ms;
+  }
+
+  .steps > :nth-child(n + 5) {
+    animation-delay: 1150ms;
+  }
+
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .lift {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+    translate: -0.5rem 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    translate: 0 5rem;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
